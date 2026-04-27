@@ -1,0 +1,8 @@
+{
+  "appId": "com.lorabailey.planetplant",
+  "appName": "Planet Plant",
+  "webDir": "src",
+  "server": {
+    "androidScheme": "https"
+  }
+}

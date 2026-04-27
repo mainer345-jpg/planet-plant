@@ -1,0 +1,49 @@
+{
+  "name": "planet-plant",
+  "productName": "Planet Plant",
+  "version": "1.0.0",
+  "description": "A living plant-growth app with real-time skies and long-term plant evolution.",
+  "main": "src/index.js",
+  "private": true,
+  "scripts": {
+    "start": "npm run start:web",
+    "start:web": "http-server ./src -p 4173 -c-1",
+    "start:electron": "electron-forge start",
+    "package": "npm run package:electron",
+    "package:electron": "electron-forge package",
+    "make": "npm run make:electron",
+    "make:electron": "electron-forge make",
+    "publish": "npm run publish:electron",
+    "publish:electron": "electron-forge publish",
+    "mobile:assets": "python3 scripts/generate_mobile_assets.py",
+    "pages:sync": "python3 scripts/sync_public_pages.py",
+    "cap:sync": "npx cap sync",
+    "cap:sync:assets": "npm run mobile:assets && npm run cap:sync",
+    "cap:copy": "npx cap copy",
+    "cap:open:ios": "npx cap open ios",
+    "cap:open:android": "npx cap open android",
+    "lint": "echo \"No linting configured\""
+  },
+  "keywords": [],
+  "author": "lorabailey",
+  "license": "MIT",
+  "dependencies": {
+    "@capacitor/android": "^8.3.1",
+    "@capacitor/core": "^8.3.1",
+    "@capacitor/ios": "^8.3.1",
+    "electron-squirrel-startup": "^1.0.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.3.1",
+    "@electron-forge/cli": "^7.11.1",
+    "@electron-forge/maker-deb": "^7.11.1",
+    "@electron-forge/maker-rpm": "^7.11.1",
+    "@electron-forge/maker-squirrel": "^7.11.1",
+    "@electron-forge/maker-zip": "^7.11.1",
+    "@electron-forge/plugin-auto-unpack-natives": "^7.11.1",
+    "@electron-forge/plugin-fuses": "^7.11.1",
+    "@electron/fuses": "^1.8.0",
+    "electron": "41.2.2",
+    "http-server": "^14.1.1"
+  }
+}

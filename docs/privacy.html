@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Planet Plant Privacy Policy</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg-top: #95d8ff;
+      --bg-bottom: #0f2641;
+      --panel: rgba(12, 24, 43, 0.84);
+      --panel-border: rgba(255, 255, 255, 0.14);
+      --text: #f7fbff;
+      --muted: rgba(231, 242, 255, 0.76);
+      --accent: #f2e7cf;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: "Avenir Next", "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top right, rgba(255, 255, 255, 0.28), transparent 34%),
+        linear-gradient(to bottom, var(--bg-top), var(--bg-bottom));
+    }
+
+    main {
+      width: min(760px, calc(100vw - var(--safe-left) - var(--safe-right) - 32px));
+      margin: 0 auto;
+      padding:
+        calc(var(--safe-top) + 24px)
+        0
+        calc(var(--safe-bottom) + 40px);
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(11, 24, 45, 0.48);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(12px);
+    }
+
+    .brand img {
+      width: 24px;
+      height: 24px;
+    }
+
+    .brand span {
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+    }
+
+    .back-link {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 700;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(11, 24, 45, 0.48);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(12px);
+    }
+
+    .card {
+      padding: 22px 20px;
+      border-radius: 24px;
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      box-shadow: 0 18px 40px rgba(5, 13, 26, 0.28);
+      backdrop-filter: blur(14px);
+    }
+
+    h1,
+    h2 {
+      margin: 0 0 10px;
+    }
+
+    h1 {
+      font-size: clamp(1.9rem, 5vw, 2.6rem);
+      line-height: 1.05;
+    }
+
+    h2 {
+      margin-top: 22px;
+      font-size: 1.05rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    p,
+    li {
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 1rem;
+    }
+
+    ul {
+      margin: 10px 0 0;
+      padding-left: 20px;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: rgba(255, 246, 220, 0.92);
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .policy-meta {
+      display: grid;
+      gap: 4px;
+      margin-top: 12px;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    a {
+      color: #fff6da;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="topbar">
+      <div class="brand">
+        <img src="assets/branding/planet-plant-mark.svg" alt="Planet Plant logo" />
+        <span>Planet Plant</span>
+      </div>
+      <a class="back-link" href="index.html">Back to App</a>
+    </div>
+
+    <section class="card">
+      <p class="eyebrow">Privacy Policy</p>
+      <h1>Planet Plant Privacy Policy</h1>
+      <p>Planet Plant is designed to work as a calm, local-first growth app. In the current build, your plant progress and personalization choices are stored on your device so the app can remember your garden between launches.</p>
+
+      <div class="policy-meta">
+        <p><strong>Effective date:</strong> April 26, 2026</p>
+        <p><strong>Current app version:</strong> 1.0</p>
+      </div>
+
+      <h2>What Planet Plant Stores</h2>
+      <p>The current build stores a small amount of app data on your device using local app storage.</p>
+      <ul>
+        <li>The date and time when you started growth</li>
+        <li>Your selected background theme</li>
+        <li>Your selected plant family</li>
+        <li>Your selected planter base</li>
+        <li>Your Growth Panel collapsed or expanded state</li>
+        <li>A small hourly stamp used to avoid repeating the same UFO event every second at night</li>
+      </ul>
+
+      <h2>What Planet Plant Does Not Do in the Current Build</h2>
+      <ul>
+        <li>No account creation or sign-in</li>
+        <li>No cloud sync</li>
+        <li>No analytics SDKs</li>
+        <li>No ad SDKs</li>
+        <li>No third-party tracking</li>
+        <li>No sale of personal information</li>
+      </ul>
+
+      <h2>How the Data Is Used</h2>
+      <p>The stored data is used only to keep the app functioning the way you expect, such as remembering your plant progress, selected theme, and other visual preferences the next time you open Planet Plant.</p>
+
+      <h2>Sharing</h2>
+      <p>Planet Plant does not share your local app data with third parties in the current build.</p>
+
+      <h2>Retention and Deletion</h2>
+      <p>Your saved growth data remains on your device until you clear it. You can remove the saved growth state directly in the app by using the <strong>Reset Growth</strong> button. If you delete the app, the app’s local data is also removed according to your device’s operating-system behavior.</p>
+
+      <h2>Future Features</h2>
+      <p>If Planet Plant later adds accounts, sync, notifications, analytics, ads, in-app purchases, or any external services, this policy should be updated before those features are released.</p>
+
+      <h2>Contact</h2>
+      <p>For privacy questions, contact <a href="mailto:planetplant.app@gmail.com">planetplant.app@gmail.com</a>.</p>
+      <p>If you later move support to a custom domain or dedicated support site, update this page and your store metadata so everything stays consistent.</p>
+    </section>
+  </main>
+</body>
+</html>

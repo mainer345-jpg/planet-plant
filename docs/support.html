@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Planet Plant Support</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg-top: #8fd2ff;
+      --bg-bottom: #112a42;
+      --panel: rgba(12, 24, 43, 0.84);
+      --panel-border: rgba(255, 255, 255, 0.14);
+      --text: #f7fbff;
+      --muted: rgba(231, 242, 255, 0.76);
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: "Avenir Next", "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top right, rgba(255, 255, 255, 0.25), transparent 34%),
+        linear-gradient(to bottom, var(--bg-top), var(--bg-bottom));
+    }
+
+    main {
+      width: min(760px, calc(100vw - var(--safe-left) - var(--safe-right) - 32px));
+      margin: 0 auto;
+      padding:
+        calc(var(--safe-top) + 24px)
+        0
+        calc(var(--safe-bottom) + 40px);
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(11, 24, 45, 0.48);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(12px);
+    }
+
+    .brand img {
+      width: 24px;
+      height: 24px;
+    }
+
+    .brand span {
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+    }
+
+    .back-link {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 700;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(11, 24, 45, 0.48);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(12px);
+    }
+
+    .card {
+      padding: 22px 20px;
+      border-radius: 24px;
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      box-shadow: 0 18px 40px rgba(5, 13, 26, 0.28);
+      backdrop-filter: blur(14px);
+    }
+
+    h1,
+    h2 {
+      margin: 0 0 10px;
+    }
+
+    h1 {
+      font-size: clamp(1.9rem, 5vw, 2.6rem);
+      line-height: 1.05;
+    }
+
+    h2 {
+      margin-top: 22px;
+      font-size: 1.05rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    p,
+    li {
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 1rem;
+    }
+
+    ul {
+      margin: 10px 0 0;
+      padding-left: 20px;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: rgba(255, 246, 220, 0.92);
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .contact-box {
+      display: grid;
+      gap: 6px;
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    a {
+      color: #fff6da;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="topbar">
+      <div class="brand">
+        <img src="assets/branding/planet-plant-mark.svg" alt="Planet Plant logo" />
+        <span>Planet Plant</span>
+      </div>
+      <a class="back-link" href="index.html">Back to App</a>
+    </div>
+
+    <section class="card">
+      <p class="eyebrow">Support</p>
+      <h1>Planet Plant Support</h1>
+      <p>If you need help with Planet Plant, use the support contact below. This page can also be published as your public support URL for App Store Connect and Google Play once you host it on your own website.</p>
+
+      <div class="contact-box">
+        <p><strong>Support email:</strong> <a href="mailto:planetplant.app@gmail.com">planetplant.app@gmail.com</a></p>
+        <p><strong>Response goal:</strong> within 2 business days</p>
+      </div>
+
+      <h2>Common Help</h2>
+      <ul>
+        <li>If your plant looks wrong, try reopening the app so it recalculates the current day and sky state.</li>
+        <li>If you want to start over, use <strong>Reset Growth</strong> inside the Growth Panel.</li>
+        <li>If the app layout feels off after an update, close and reopen the app to refresh the bundled scene assets.</li>
+      </ul>
+
+      <h2>What to Include in a Support Request</h2>
+      <ul>
+        <li>Your device model and operating-system version</li>
+        <li>Your Planet Plant app version</li>
+        <li>A short description of what happened</li>
+        <li>A screenshot, if the issue is visual</li>
+      </ul>
+
+      <h2>Current Build Notes</h2>
+      <p>Planet Plant currently works without login and stores plant progress locally on the device. In the current build there are no ads, no account system, and no cloud sync.</p>
+
+      <h2>Before Submission</h2>
+      <p>If you later move support to a custom domain or dedicated support site, update this page and your store metadata so everything stays consistent.</p>
+    </section>
+  </main>
+</body>
+</html>

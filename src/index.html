@@ -1,0 +1,3701 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1324" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="icon" href="assets/branding/planet-plant-icon-64.png" />
+  <link rel="apple-touch-icon" href="assets/branding/planet-plant-icon-512.png" />
+  <title>Planet Plant</title>
+  <style>
+    :root {
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --panel-bg: rgba(11, 24, 42, 0.72);
+      --panel-border: rgba(255, 255, 255, 0.2);
+      --panel-text: #f4fbff;
+      --panel-muted: rgba(244, 251, 255, 0.78);
+      --button-bg: #f8f4e8;
+      --button-text: #1d2f24;
+      --button-accent: #86d977;
+      --field-bg: rgba(255, 255, 255, 0.9);
+      --field-text: #163027;
+      --shadow: 0 18px 45px rgba(0, 0, 0, 0.28);
+      --sky-top: #89d7ff;
+      --sky-bottom: #dff6ff;
+      --overlay-color: rgba(255, 198, 110, 0.06);
+      --ground-height: 20vh;
+      --horizon-main: rgba(255, 211, 153, 0.62);
+      --horizon-side-left: rgba(255, 255, 255, 0.18);
+      --horizon-side-right: rgba(255, 255, 255, 0.14);
+      --haze-color: rgba(220, 245, 229, 0.36);
+      --hill-back-1: #7aa95a;
+      --hill-back-2: #88b765;
+      --hill-back-3: #6f9f50;
+      --hill-back-4: #86b663;
+      --hill-front-1: #50773d;
+      --hill-front-2: #5d8646;
+      --hill-front-3: #476d37;
+      --hill-front-4: #608b49;
+      --hill-front-5: #436632;
+      --grass-top: #35592f;
+      --grass-bottom: #284825;
+      --grass-highlight: rgba(115, 163, 82, 0.28);
+      --soil-1: #2f2218;
+      --soil-2: #402d1f;
+      --soil-3: #2a1b13;
+      --planter-glow: rgba(0, 0, 0, 0);
+      --planter-main-top: #d78c60;
+      --planter-main-mid: #b7663c;
+      --planter-main-bottom: #8a4626;
+      --planter-rim-top: #efb489;
+      --planter-rim-bottom: #c8754b;
+      --planter-soil-top: #5b3923;
+      --planter-soil-bottom: #3a2317;
+      --planter-band: rgba(255, 236, 214, 0.28);
+      --planter-foot-top: #9b552d;
+      --planter-foot-bottom: #6c341b;
+      --planter-detail: rgba(255, 226, 195, 0.34);
+      --planter-pattern: transparent;
+      --planter-emblem: rgba(255, 239, 214, 0.18);
+      --planter-edge: rgba(107, 56, 30, 0.42);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: "Trebuchet MS", "Avenir Next", Arial, sans-serif;
+      color: var(--panel-text);
+      background: #0b1324;
+      overscroll-behavior: none;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button {
+      border: 0;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+    }
+
+    button:active {
+      transform: translateY(1px);
+    }
+
+    #app {
+      width: 100vw;
+      height: 100dvh;
+      min-height: 100vh;
+      background: #0b1324;
+    }
+
+    .scene {
+      position: relative;
+      width: 100%;
+      height: 100dvh;
+      min-height: 100vh;
+      overflow: hidden;
+      background-color: #0b1324;
+      background: linear-gradient(to bottom, var(--sky-top), var(--sky-bottom));
+      transition: background 1.8s ease;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      width: fit-content;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(6, 18, 38, 0.44);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+      backdrop-filter: blur(10px);
+      margin-bottom: 18px;
+    }
+
+    .brand-logo {
+      width: 26px;
+      height: 26px;
+      flex: 0 0 26px;
+      object-fit: contain;
+    }
+
+    .brand-copy {
+      display: grid;
+      gap: 1px;
+      min-width: 0;
+    }
+
+    .brand-name {
+      font-size: 0.92rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.94);
+    }
+
+    .brand-tag {
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.52);
+    }
+
+    .scene::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 44vh;
+      background:
+        linear-gradient(to top, rgba(7, 20, 14, 0.38), transparent 65%),
+        radial-gradient(circle at 50% 100%, rgba(250, 211, 145, 0.32), transparent 44%);
+      pointer-events: none;
+      z-index: 17;
+    }
+
+    .sky-tint {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, var(--overlay-color), transparent 40%);
+      pointer-events: none;
+      z-index: 1;
+      transition: background 1.8s ease;
+    }
+
+    .stars {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 1.8s ease;
+      pointer-events: none;
+      z-index: 2;
+      background:
+        radial-gradient(circle at 8% 12%, rgba(255, 255, 255, 0.95) 0 1px, transparent 2px),
+        radial-gradient(circle at 18% 28%, rgba(255, 255, 255, 0.92) 0 1.5px, transparent 2.5px),
+        radial-gradient(circle at 26% 8%, rgba(255, 255, 255, 0.84) 0 1px, transparent 2px),
+        radial-gradient(circle at 39% 18%, rgba(255, 255, 255, 0.9) 0 1px, transparent 2px),
+        radial-gradient(circle at 54% 10%, rgba(255, 255, 255, 0.9) 0 1px, transparent 2px),
+        radial-gradient(circle at 66% 30%, rgba(255, 255, 255, 0.82) 0 1.5px, transparent 2.5px),
+        radial-gradient(circle at 82% 12%, rgba(255, 255, 255, 0.95) 0 1px, transparent 2px),
+        radial-gradient(circle at 90% 24%, rgba(255, 255, 255, 0.86) 0 1.5px, transparent 2.5px),
+        radial-gradient(circle at 14% 44%, rgba(255, 255, 255, 0.8) 0 1px, transparent 2px),
+        radial-gradient(circle at 32% 42%, rgba(255, 255, 255, 0.9) 0 1px, transparent 2px),
+        radial-gradient(circle at 48% 55%, rgba(255, 255, 255, 0.9) 0 1.5px, transparent 2.5px),
+        radial-gradient(circle at 73% 48%, rgba(255, 255, 255, 0.84) 0 1px, transparent 2px),
+        radial-gradient(circle at 88% 62%, rgba(255, 255, 255, 0.92) 0 1px, transparent 2px);
+    }
+
+    .horizon-glow,
+    .valley-haze {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      pointer-events: none;
+    }
+
+    .horizon-glow {
+      bottom: 18vh;
+      height: 24vh;
+      background:
+        radial-gradient(circle at 50% 75%, var(--horizon-main), transparent 36%),
+        radial-gradient(circle at 18% 85%, var(--horizon-side-left), transparent 20%),
+        radial-gradient(circle at 82% 88%, var(--horizon-side-right), transparent 18%);
+      opacity: 0.75;
+      z-index: 15;
+      mix-blend-mode: screen;
+      transition: opacity 1.8s ease;
+    }
+
+    .valley-haze {
+      bottom: 12vh;
+      height: 22vh;
+      background: linear-gradient(to top, var(--haze-color), rgba(220, 245, 229, 0));
+      filter: blur(8px);
+      opacity: 0.6;
+      z-index: 19;
+      transition: opacity 1.8s ease;
+    }
+
+    .header {
+      position: absolute;
+      top: calc(var(--safe-top) + 18px);
+      left: calc(var(--safe-left) + 22px);
+      z-index: 50;
+      max-width: min(420px, calc(100vw - var(--safe-left) - var(--safe-right) - 180px));
+    }
+
+    .weather-card,
+    .control-panel,
+    .start-card,
+    .start-preview {
+      background: var(--panel-bg);
+      border: 1px solid var(--panel-border);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+    }
+
+    .weather-card {
+      position: absolute;
+      top: calc(var(--safe-top) + 20px);
+      right: calc(var(--safe-right) + 22px);
+      z-index: 55;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 178px;
+      padding: 12px 14px;
+      transition: border-color 0.4s ease, background 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .weather-card.night {
+      background: rgba(10, 20, 40, 0.86);
+      border-color: rgba(183, 208, 255, 0.28);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.34);
+    }
+
+    .weather-icon {
+      position: relative;
+      width: 48px;
+      height: 48px;
+      flex: 0 0 48px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.92);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      transition: background 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .weather-card.night .weather-icon {
+      background: radial-gradient(circle at 35% 30%, rgba(67, 84, 122, 0.95), rgba(19, 32, 58, 0.96));
+      box-shadow: inset 0 1px 0 rgba(163, 190, 255, 0.18);
+    }
+
+    .weather-icon img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .weather-icon .weather-moon {
+      opacity: 0;
+    }
+
+    .weather-icon .weather-sun {
+      position: absolute;
+      inset: 8px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 34% 30%, #fff8b8 0 20%, #ffe36f 36%, #ffbb29 72%, #ff9f19 100%);
+      box-shadow:
+        0 0 10px rgba(255, 214, 93, 0.34),
+        0 0 18px rgba(255, 205, 82, 0.18);
+      transition: opacity 0.35s ease;
+    }
+
+    .weather-icon .weather-sun::before {
+      content: "";
+      position: absolute;
+      inset: -20%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 240, 153, 0.36), rgba(255, 216, 110, 0.08) 58%, rgba(255, 216, 110, 0) 78%);
+      z-index: -1;
+    }
+
+    .weather-icon .weather-sun::after {
+      content: "";
+      position: absolute;
+      inset: -22%;
+      border-radius: 50%;
+      background:
+        conic-gradient(
+          from 0deg,
+          rgba(255, 196, 46, 0.88) 0deg 11deg,
+          rgba(255, 196, 46, 0) 11deg 32deg,
+          rgba(255, 196, 46, 0.88) 32deg 43deg,
+          rgba(255, 196, 46, 0) 43deg 64deg,
+          rgba(255, 196, 46, 0.88) 64deg 75deg,
+          rgba(255, 196, 46, 0) 75deg 96deg,
+          rgba(255, 196, 46, 0.88) 96deg 107deg,
+          rgba(255, 196, 46, 0) 107deg 128deg,
+          rgba(255, 196, 46, 0.88) 128deg 139deg,
+          rgba(255, 196, 46, 0) 139deg 160deg,
+          rgba(255, 196, 46, 0.88) 160deg 171deg,
+          rgba(255, 196, 46, 0) 171deg 192deg,
+          rgba(255, 196, 46, 0.88) 192deg 203deg,
+          rgba(255, 196, 46, 0) 203deg 224deg,
+          rgba(255, 196, 46, 0.88) 224deg 235deg,
+          rgba(255, 196, 46, 0) 235deg 256deg,
+          rgba(255, 196, 46, 0.88) 256deg 267deg,
+          rgba(255, 196, 46, 0) 267deg 288deg,
+          rgba(255, 196, 46, 0.88) 288deg 299deg,
+          rgba(255, 196, 46, 0) 299deg 320deg,
+          rgba(255, 196, 46, 0.88) 320deg 331deg,
+          rgba(255, 196, 46, 0) 331deg 352deg,
+          rgba(255, 196, 46, 0.88) 352deg 360deg
+        );
+      mask: radial-gradient(circle, transparent 56%, black 57%);
+      -webkit-mask: radial-gradient(circle, transparent 56%, black 57%);
+      opacity: 0.92;
+      z-index: -2;
+    }
+
+    .weather-icon .mini-cloud {
+      width: 62%;
+      height: 62%;
+      top: 45%;
+      left: 42%;
+      transform: translate(-50%, -50%);
+      transition: opacity 0.35s ease;
+    }
+
+    .weather-label {
+      margin: 0;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--panel-muted);
+    }
+
+    .weather-value,
+    .weather-time {
+      margin: 2px 0 0;
+      font-weight: 700;
+    }
+
+    .weather-value {
+      font-size: 1.05rem;
+      line-height: 1.1;
+    }
+
+    .control-panel {
+      position: absolute;
+      left: calc(var(--safe-left) + 22px);
+      bottom: calc(var(--safe-bottom) + 22px);
+      z-index: 60;
+      isolation: isolate;
+      display: flex;
+      flex-direction: column;
+      width: min(390px, calc(100vw - var(--safe-left) - var(--safe-right) - 44px));
+      max-height: min(78dvh, 720px);
+      padding: 18px;
+      overflow: hidden;
+      transform: translateY(var(--panel-drag-offset, 0px));
+      transition: width 0.25s ease, padding 0.25s ease, transform 0.22s ease;
+    }
+
+    .control-panel.is-collapsed {
+      width: min(286px, calc(100vw - var(--safe-left) - var(--safe-right) - 44px));
+      padding-bottom: 14px;
+    }
+
+    .control-panel.is-dragging {
+      transition: none;
+    }
+
+    .scene.pre-start .control-panel {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(26px);
+    }
+
+    .panel-sheet-handle {
+      display: none;
+      align-self: center;
+      width: 52px;
+      height: 5px;
+      margin: -2px 0 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.28);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      opacity: 0.72;
+      touch-action: none;
+      cursor: grab;
+    }
+
+    .control-panel.is-dragging .panel-sheet-handle {
+      cursor: grabbing;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex: 0 0 auto;
+      margin-bottom: 12px;
+    }
+
+    .panel-title-group {
+      min-width: 0;
+      display: grid;
+      gap: 2px;
+    }
+
+    .panel-name {
+      font-size: 0.8rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--panel-muted);
+    }
+
+    .panel-summary {
+      font-size: 1rem;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .panel-toggle {
+      flex: 0 0 auto;
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.1);
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .control-panel.is-collapsed .panel-grid {
+      display: none;
+    }
+
+    .panel-grid {
+      display: grid;
+      gap: 14px;
+      min-height: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
+      padding-right: 4px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+    }
+
+    .panel-grid::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .panel-grid::-webkit-scrollbar-thumb {
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .panel-scroll-fade {
+      display: none;
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      bottom: 18px;
+      height: 56px;
+      border-radius: 0 0 18px 18px;
+      background: linear-gradient(to bottom, rgba(15, 28, 49, 0), rgba(15, 28, 49, 0.94) 76%);
+      pointer-events: none;
+      z-index: 3;
+      opacity: 0.9;
+    }
+
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .stat {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .stat-label {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 0.76rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--panel-muted);
+    }
+
+    .stat-value {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .helper-text {
+      margin: 0;
+      font-size: 0.92rem;
+      line-height: 1.4;
+      color: rgba(244, 251, 255, 0.88);
+    }
+
+    .controls {
+      display: grid;
+      gap: 10px;
+    }
+
+    .customization-panel {
+      display: grid;
+      gap: 10px;
+      padding: 12px 14px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .select-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 8px;
+    }
+
+    .select-wrap {
+      display: grid;
+      gap: 6px;
+    }
+
+    .selection-notes {
+      display: grid;
+      gap: 7px;
+    }
+
+    select {
+      min-width: 0;
+      padding: 10px 12px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--field-bg);
+      color: var(--field-text);
+      outline: none;
+      appearance: none;
+    }
+
+    .family-note,
+    .planter-note {
+      margin: 0;
+      font-size: 0.83rem;
+      line-height: 1.35;
+      color: rgba(244, 251, 255, 0.78);
+    }
+
+    .support-panel {
+      gap: 12px;
+    }
+
+    .support-note {
+      margin: 0;
+      font-size: 0.82rem;
+      line-height: 1.4;
+      color: rgba(244, 251, 255, 0.74);
+    }
+
+    .button-primary,
+    .button-secondary {
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .panel-toggle,
+    .button-primary,
+    .button-secondary,
+    .start-card button,
+    select {
+      min-height: 44px;
+    }
+
+    .button-primary {
+      background: var(--button-accent);
+      color: #11301f;
+    }
+
+    .button-secondary {
+      background: var(--button-bg);
+      color: var(--button-text);
+    }
+
+    .inline-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .link-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+    }
+
+    .start-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 70;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-y: auto;
+      padding:
+        calc(var(--safe-top) + 28px)
+        calc(var(--safe-right) + 28px)
+        calc(var(--safe-bottom) + 28px)
+        calc(var(--safe-left) + 28px);
+      background: linear-gradient(to bottom, rgba(8, 18, 34, 0.14), rgba(8, 18, 34, 0.28));
+    }
+
+    .start-stack {
+      width: min(360px, 100%);
+      display: grid;
+      gap: 14px;
+      transform: translateY(-2vh);
+    }
+
+    .start-card {
+      width: 100%;
+      padding: 22px;
+      text-align: center;
+    }
+
+    .start-card h2 {
+      margin: 0 0 10px;
+      font-size: clamp(2rem, 5vw, 2.6rem);
+      line-height: 0.95;
+    }
+
+    .start-card p {
+      margin: 0 0 18px;
+      line-height: 1.45;
+      color: rgba(244, 251, 255, 0.9);
+    }
+
+    .start-card button {
+      min-width: 180px;
+      padding: 13px 18px;
+      border-radius: 14px;
+      background: var(--button-bg);
+      color: var(--button-text);
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .start-preview {
+      width: 100%;
+      padding: 16px 18px 18px;
+      text-align: left;
+    }
+
+    .start-preview-label,
+    .start-preview-value,
+    .start-preview-note {
+      margin: 0;
+    }
+
+    .start-preview-label {
+      font-size: 0.76rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--panel-muted);
+    }
+
+    .start-preview-value {
+      margin-top: 8px;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.94);
+    }
+
+    .start-preview-note {
+      margin-top: 8px;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      color: rgba(244, 251, 255, 0.84);
+    }
+
+    .sky-object,
+    .cloud,
+    .birds {
+      position: absolute;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .sky-object {
+      object-fit: contain;
+      z-index: 5;
+      transition: opacity 1.8s ease, transform 1.8s ease;
+    }
+
+    .sun-shades {
+      z-index: 4;
+    }
+
+    .sun-disc {
+      position: absolute;
+      z-index: 5;
+      border-radius: 50%;
+      background: radial-gradient(circle at 34% 30%, #fff8b8 0 20%, #ffe36f 36%, #ffbb29 72%, #ff9f19 100%);
+      box-shadow:
+        0 0 24px rgba(255, 214, 93, 0.42),
+        0 0 54px rgba(255, 205, 82, 0.22);
+      transition: opacity 1.8s ease, transform 1.8s ease;
+      pointer-events: none;
+    }
+
+    .sun-disc::before {
+      content: "";
+      position: absolute;
+      inset: -24%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 240, 153, 0.42), rgba(255, 216, 110, 0.1) 58%, rgba(255, 216, 110, 0) 76%);
+      z-index: -1;
+    }
+
+    .sun-disc::after {
+      content: "";
+      position: absolute;
+      inset: -24%;
+      border-radius: 50%;
+      background:
+        conic-gradient(
+          from 0deg,
+          rgba(255, 196, 46, 0.92) 0deg 10deg,
+          rgba(255, 196, 46, 0) 10deg 30deg,
+          rgba(255, 196, 46, 0.92) 30deg 40deg,
+          rgba(255, 196, 46, 0) 40deg 60deg,
+          rgba(255, 196, 46, 0.92) 60deg 70deg,
+          rgba(255, 196, 46, 0) 70deg 90deg,
+          rgba(255, 196, 46, 0.92) 90deg 100deg,
+          rgba(255, 196, 46, 0) 100deg 120deg,
+          rgba(255, 196, 46, 0.92) 120deg 130deg,
+          rgba(255, 196, 46, 0) 130deg 150deg,
+          rgba(255, 196, 46, 0.92) 150deg 160deg,
+          rgba(255, 196, 46, 0) 160deg 180deg,
+          rgba(255, 196, 46, 0.92) 180deg 190deg,
+          rgba(255, 196, 46, 0) 190deg 210deg,
+          rgba(255, 196, 46, 0.92) 210deg 220deg,
+          rgba(255, 196, 46, 0) 220deg 240deg,
+          rgba(255, 196, 46, 0.92) 240deg 250deg,
+          rgba(255, 196, 46, 0) 250deg 270deg,
+          rgba(255, 196, 46, 0.92) 270deg 280deg,
+          rgba(255, 196, 46, 0) 280deg 300deg,
+          rgba(255, 196, 46, 0.92) 300deg 310deg,
+          rgba(255, 196, 46, 0) 310deg 330deg,
+          rgba(255, 196, 46, 0.92) 330deg 340deg,
+          rgba(255, 196, 46, 0) 340deg 360deg
+        );
+      filter: blur(0.3px);
+      mask: radial-gradient(circle, transparent 58%, black 60%);
+      -webkit-mask: radial-gradient(circle, transparent 58%, black 60%);
+      opacity: 0.92;
+      z-index: -2;
+    }
+
+    .moon {
+      z-index: 5;
+    }
+
+    .night-events {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 13;
+      overflow: hidden;
+    }
+
+    .shooting-star {
+      position: absolute;
+      width: 150px;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(to right, rgba(255, 255, 255, 0), rgba(222, 242, 255, 0.95), rgba(255, 255, 255, 0));
+      box-shadow: 0 0 14px rgba(206, 236, 255, 0.85);
+      transform: rotate(-24deg);
+      transform-origin: center;
+      animation: shootingStarFly 1.2s ease-out forwards;
+      opacity: 0;
+    }
+
+    .shooting-star::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: 50%;
+      width: 10px;
+      height: 10px;
+      transform: translateY(-50%);
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.9);
+    }
+
+    .ufo {
+      position: absolute;
+      top: 18%;
+      left: -180px;
+      width: 128px;
+      height: 58px;
+      animation: ufoFlyby 11s linear forwards;
+      opacity: 0;
+      filter: drop-shadow(0 10px 18px rgba(82, 212, 255, 0.2));
+    }
+
+    .ufo-dome {
+      position: absolute;
+      left: 33px;
+      top: 6px;
+      width: 62px;
+      height: 28px;
+      border-radius: 50% 50% 42% 42%;
+      background: radial-gradient(circle at 50% 20%, rgba(229, 252, 255, 0.95), rgba(128, 211, 235, 0.95) 72%, rgba(72, 133, 160, 0.95) 100%);
+      box-shadow: inset 0 2px 8px rgba(255, 255, 255, 0.4);
+    }
+
+    .ufo-body {
+      position: absolute;
+      left: 8px;
+      top: 24px;
+      width: 112px;
+      height: 24px;
+      border-radius: 999px;
+      background: linear-gradient(to bottom, rgba(184, 191, 208, 0.98), rgba(110, 120, 141, 0.98));
+      box-shadow: inset 0 -4px 8px rgba(34, 40, 58, 0.25);
+    }
+
+    .ufo-rim {
+      position: absolute;
+      left: 18px;
+      top: 38px;
+      width: 92px;
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(to right, rgba(68, 255, 203, 0.12), rgba(139, 255, 220, 0.75), rgba(68, 255, 203, 0.12));
+      box-shadow: 0 0 14px rgba(86, 255, 211, 0.4);
+    }
+
+    .ufo-light {
+      position: absolute;
+      bottom: 7px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 223, 125, 0.95);
+      box-shadow: 0 0 10px rgba(255, 223, 125, 0.85);
+    }
+
+    .ufo-light.one {
+      left: 26px;
+    }
+
+    .ufo-light.two {
+      left: 60px;
+      background: rgba(125, 255, 223, 0.95);
+      box-shadow: 0 0 10px rgba(125, 255, 223, 0.85);
+    }
+
+    .ufo-light.three {
+      right: 26px;
+      background: rgba(255, 160, 219, 0.95);
+      box-shadow: 0 0 10px rgba(255, 160, 219, 0.82);
+    }
+
+    .cloud {
+      animation-name: driftRight;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+      will-change: transform;
+      height: 76px;
+      background: transparent;
+      filter: drop-shadow(0 12px 18px rgba(52, 82, 112, 0.1));
+    }
+
+    .cloud.far {
+      z-index: 10;
+      opacity: 0.28;
+      transform: scale(0.82);
+      filter: drop-shadow(0 10px 16px rgba(52, 82, 112, 0.06));
+    }
+
+    .cloud.near {
+      z-index: 16;
+      opacity: 0.82;
+    }
+
+    .cloud-part {
+      position: absolute;
+      display: block;
+      border-radius: 999px;
+      background:
+        radial-gradient(circle at 36% 28%, rgba(255, 255, 255, 0.97), rgba(245, 248, 252, 0.94) 58%, rgba(221, 229, 238, 0.9) 100%);
+    }
+
+    .cloud-core {
+      left: 13%;
+      right: 12%;
+      bottom: 6%;
+      height: 44%;
+      background:
+        linear-gradient(to bottom, rgba(245, 248, 252, 0.96), rgba(221, 229, 238, 0.94));
+    }
+
+    .cloud-left {
+      width: 27%;
+      height: 52%;
+      left: 8%;
+      bottom: 18%;
+    }
+
+    .cloud-upper-left {
+      width: 24%;
+      height: 48%;
+      left: 24%;
+      bottom: 34%;
+    }
+
+    .cloud-middle {
+      width: 29%;
+      height: 62%;
+      left: 38%;
+      bottom: 28%;
+    }
+
+    .cloud-right {
+      width: 26%;
+      height: 50%;
+      right: 10%;
+      bottom: 18%;
+    }
+
+    .cloud-upper-right {
+      width: 22%;
+      height: 44%;
+      right: 24%;
+      bottom: 34%;
+    }
+
+    .cloud-highlight {
+      position: absolute;
+      left: 22%;
+      right: 28%;
+      top: 24%;
+      height: 16%;
+      border-radius: 999px;
+      background: linear-gradient(to right, rgba(255, 255, 255, 0.38), rgba(255, 255, 255, 0.04));
+      filter: blur(8px);
+    }
+
+    .cloud.far .cloud-core {
+      left: 16%;
+      right: 18%;
+      bottom: 10%;
+      height: 28%;
+      background: linear-gradient(to bottom, rgba(244, 248, 252, 0.7), rgba(219, 228, 238, 0.62));
+    }
+
+    .cloud.far .cloud-left {
+      width: 24%;
+      height: 38%;
+      left: 14%;
+      bottom: 20%;
+    }
+
+    .cloud.far .cloud-upper-left {
+      width: 18%;
+      height: 30%;
+      left: 30%;
+      bottom: 30%;
+    }
+
+    .cloud.far .cloud-middle {
+      width: 24%;
+      height: 42%;
+      left: 42%;
+      bottom: 24%;
+    }
+
+    .cloud.far .cloud-right {
+      width: 22%;
+      height: 34%;
+      right: 14%;
+      bottom: 18%;
+    }
+
+    .cloud.far .cloud-upper-right {
+      width: 16%;
+      height: 28%;
+      right: 30%;
+      bottom: 28%;
+    }
+
+    .cloud.far .cloud-highlight {
+      left: 28%;
+      right: 34%;
+      top: 28%;
+      height: 10%;
+      background: linear-gradient(to right, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.02));
+      filter: blur(10px);
+    }
+
+    .birds {
+      z-index: 18;
+      height: 30px;
+      opacity: 1;
+      transition: opacity 1.2s ease;
+      animation-name: driftRight;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+      will-change: transform;
+    }
+
+    .birds.high {
+      opacity: 0.72;
+    }
+
+    .bird-wing {
+      position: absolute;
+      top: 7px;
+      width: 46%;
+      height: 16px;
+      border-top: 4px solid rgba(44, 33, 28, 0.96);
+      border-radius: 50% 50% 0 0;
+    }
+
+    .bird-wing.left {
+      left: 3%;
+      transform: rotate(10deg);
+    }
+
+    .bird-wing.right {
+      right: 3%;
+      transform: scaleX(-1) rotate(10deg);
+    }
+
+    .bird-body {
+      position: absolute;
+      left: 50%;
+      top: 12px;
+      width: 18%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(44, 33, 28, 0.96);
+      transform: translateX(-50%);
+    }
+
+    .bird-shape {
+      position: absolute;
+      inset: 0;
+    }
+
+    .landscape {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      object-fit: cover;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .hills {
+      bottom: calc(var(--ground-height) - 2vh);
+      height: 30vh;
+      min-height: 190px;
+      z-index: 20;
+      overflow: hidden;
+    }
+
+    .hill-back,
+    .hill-front {
+      position: absolute;
+      inset: auto 0 0;
+      height: 100%;
+    }
+
+    .hill-back {
+      background:
+        radial-gradient(56% 100% at 16% 100%, var(--hill-back-1) 0 52%, transparent 53%),
+        radial-gradient(48% 100% at 40% 100%, var(--hill-back-2) 0 52%, transparent 53%),
+        radial-gradient(58% 100% at 68% 100%, var(--hill-back-3) 0 52%, transparent 53%),
+        radial-gradient(52% 100% at 92% 100%, var(--hill-back-4) 0 52%, transparent 53%);
+      opacity: 0.72;
+      transform: translateY(12%);
+      filter: blur(1px);
+    }
+
+    .hill-front {
+      background:
+        radial-gradient(42% 100% at 8% 100%, var(--hill-front-1) 0 54%, transparent 55%),
+        radial-gradient(34% 100% at 28% 100%, var(--hill-front-2) 0 54%, transparent 55%),
+        radial-gradient(42% 100% at 50% 100%, var(--hill-front-3) 0 54%, transparent 55%),
+        radial-gradient(36% 100% at 70% 100%, var(--hill-front-4) 0 54%, transparent 55%),
+        radial-gradient(40% 100% at 92% 100%, var(--hill-front-5) 0 54%, transparent 55%);
+      filter: drop-shadow(0 -12px 18px rgba(14, 40, 20, 0.12));
+    }
+
+    .ground {
+      bottom: 0;
+      height: var(--ground-height);
+      min-height: 120px;
+      z-index: 30;
+    }
+
+    .soil {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: calc(var(--ground-height) - 1vh);
+      background:
+        linear-gradient(to bottom, var(--soil-1) 0 22%, var(--soil-2) 22% 52%, var(--soil-3) 52% 100%);
+      box-shadow: inset 0 14px 22px rgba(0, 0, 0, 0.18);
+    }
+
+    .grass-band {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: calc(var(--ground-height) - 4.4vh);
+      height: 7vh;
+      min-height: 44px;
+      background:
+        linear-gradient(to bottom, var(--grass-top), var(--grass-bottom));
+      clip-path: polygon(
+        0% 100%, 0% 42%, 2% 30%, 4% 48%, 6% 18%, 8% 46%, 10% 24%, 12% 54%, 14% 26%, 16% 50%,
+        18% 20%, 20% 48%, 22% 28%, 24% 56%, 26% 24%, 28% 52%, 30% 22%, 32% 50%, 34% 18%, 36% 56%,
+        38% 24%, 40% 52%, 42% 20%, 44% 46%, 46% 22%, 48% 58%, 50% 20%, 52% 50%, 54% 26%, 56% 56%,
+        58% 18%, 60% 46%, 62% 24%, 64% 54%, 66% 22%, 68% 48%, 70% 20%, 72% 56%, 74% 28%, 76% 48%,
+        78% 22%, 80% 54%, 82% 18%, 84% 44%, 86% 24%, 88% 56%, 90% 20%, 92% 48%, 94% 24%, 96% 52%,
+        98% 30%, 100% 44%, 100% 100%
+      );
+      filter: drop-shadow(0 -3px 0 var(--grass-highlight));
+    }
+
+    .grass-shadow {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: calc(var(--ground-height) - 6.1vh);
+      height: 10vh;
+      background: linear-gradient(to bottom, rgba(21, 46, 28, 0.1), rgba(21, 46, 28, 0.38));
+      z-index: 1;
+    }
+
+    .plant-wrap {
+      position: absolute;
+      left: 50%;
+      bottom: calc(var(--ground-height) - 1.5vh);
+      width: min(34vw, 270px);
+      height: min(42vh, 340px);
+      transform: translateX(-50%);
+      transform-origin: bottom center;
+      z-index: 32;
+      pointer-events: none;
+      animation: plantSway 5.2s ease-in-out infinite;
+    }
+
+    .planter-back-layer,
+    .planter-front-layer {
+      position: absolute;
+      left: 50%;
+      bottom: calc(var(--ground-height) - 8.2vh);
+      width: min(30vw, 230px);
+      height: min(18vh, 138px);
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    .planter-back-layer {
+      z-index: 31;
+      filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.16));
+    }
+
+    .planter-front-layer {
+      z-index: 34;
+    }
+
+    .planter-shadow,
+    .planter-glow,
+    .planter-body,
+    .planter-rim,
+    .planter-soil-top,
+    .planter-band,
+    .planter-foot,
+    .planter-pattern,
+    .planter-emblem,
+    .planter-front-shell,
+    .planter-front-rim,
+    .planter-front-band,
+    .planter-front-foot,
+    .planter-front-pattern,
+    .planter-front-emblem {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .planter-shadow {
+      left: 12%;
+      right: 12%;
+      bottom: 2%;
+      height: 18%;
+      border-radius: 50%;
+      transform: none;
+      background: rgba(10, 18, 14, 0.32);
+      filter: blur(12px);
+      opacity: 0.75;
+    }
+
+    .planter-glow {
+      bottom: 14%;
+      width: 68%;
+      height: 26%;
+      border-radius: 50%;
+      background: var(--planter-glow);
+      filter: blur(18px);
+      opacity: 0.88;
+    }
+
+    .planter-body {
+      bottom: 12%;
+      width: 72%;
+      height: 68%;
+      border: 1px solid var(--planter-edge);
+      border-radius: 24px;
+      clip-path: polygon(14% 10%, 86% 10%, 76% 100%, 24% 100%);
+      background: linear-gradient(to bottom, var(--planter-main-top), var(--planter-main-mid) 55%, var(--planter-main-bottom));
+      box-shadow:
+        inset 0 3px 0 rgba(255, 255, 255, 0.16),
+        inset 0 -10px 18px rgba(44, 20, 10, 0.2);
+    }
+
+    .planter-rim {
+      top: 16%;
+      width: 76%;
+      height: 18%;
+      border-radius: 50%;
+      background: linear-gradient(to bottom, var(--planter-rim-top), var(--planter-rim-bottom));
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.24), 0 3px 0 rgba(0, 0, 0, 0.06);
+    }
+
+    .planter-soil-top {
+      top: 20%;
+      width: 60%;
+      height: 12%;
+      border-radius: 50%;
+      background: linear-gradient(to bottom, var(--planter-soil-top), var(--planter-soil-bottom));
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.22);
+      z-index: 2;
+    }
+
+    .planter-band {
+      bottom: 38%;
+      width: 44%;
+      height: 8%;
+      border-radius: 999px;
+      background: var(--planter-band);
+      opacity: 0.9;
+    }
+
+    .planter-foot {
+      bottom: 8%;
+      width: 34%;
+      height: 11%;
+      border-radius: 0 0 18px 18px;
+      background: linear-gradient(to bottom, var(--planter-foot-top), var(--planter-foot-bottom));
+      opacity: 0.95;
+    }
+
+    .planter-pattern {
+      bottom: 15%;
+      width: 60%;
+      height: 46%;
+      border-radius: 18px;
+      clip-path: polygon(16% 12%, 84% 12%, 74% 100%, 26% 100%);
+      background: var(--planter-pattern);
+      mix-blend-mode: screen;
+      opacity: 0.32;
+    }
+
+    .planter-emblem {
+      bottom: 24%;
+      width: 18%;
+      height: 14%;
+      border-radius: 50%;
+      border: 2px solid var(--planter-emblem);
+      opacity: 0.8;
+    }
+
+    .planter-front-shell {
+      bottom: 12%;
+      width: 72%;
+      height: 68%;
+      border: 1px solid var(--planter-edge);
+      border-radius: 24px;
+      clip-path: polygon(20% 36%, 80% 36%, 76% 100%, 24% 100%);
+      background: linear-gradient(to bottom, var(--planter-main-top), var(--planter-main-mid) 55%, var(--planter-main-bottom));
+      box-shadow:
+        inset 0 3px 0 rgba(255, 255, 255, 0.16),
+        inset 0 -10px 18px rgba(44, 20, 10, 0.2);
+    }
+
+    .planter-front-rim {
+      top: 16%;
+      width: 76%;
+      height: 18%;
+      border-radius: 50%;
+      clip-path: inset(48% 0 0 0 round 999px);
+      background: linear-gradient(to bottom, var(--planter-rim-top), var(--planter-rim-bottom));
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.06);
+    }
+
+    .planter-front-band {
+      bottom: 38%;
+      width: 44%;
+      height: 8%;
+      border-radius: 999px;
+      background: var(--planter-band);
+      opacity: 0.9;
+    }
+
+    .planter-front-foot {
+      bottom: 8%;
+      width: 34%;
+      height: 11%;
+      border-radius: 0 0 18px 18px;
+      background: linear-gradient(to bottom, var(--planter-foot-top), var(--planter-foot-bottom));
+      opacity: 0.95;
+    }
+
+    .planter-front-pattern {
+      bottom: 15%;
+      width: 60%;
+      height: 46%;
+      border-radius: 18px;
+      clip-path: polygon(20% 36%, 80% 36%, 74% 100%, 26% 100%);
+      background: var(--planter-pattern);
+      mix-blend-mode: screen;
+      opacity: 0.32;
+    }
+
+    .planter-front-emblem {
+      bottom: 24%;
+      width: 18%;
+      height: 14%;
+      border-radius: 50%;
+      border: 2px solid var(--planter-emblem);
+      opacity: 0.8;
+    }
+
+    .planter-back-layer.shape-ring,
+    .planter-front-layer.shape-ring {
+      width: min(34vw, 250px);
+      height: min(15vh, 112px);
+      bottom: calc(var(--ground-height) - 6.7vh);
+    }
+
+    .planter-back-layer.shape-ring .planter-body {
+      bottom: 16%;
+      width: 86%;
+      height: 42%;
+      border-radius: 999px;
+      clip-path: ellipse(50% 44% at 50% 56%);
+    }
+
+    .planter-back-layer.shape-ring .planter-rim {
+      top: 28%;
+      width: 88%;
+      height: 18%;
+    }
+
+    .planter-back-layer.shape-ring .planter-soil-top {
+      top: 31%;
+      width: 68%;
+      height: 10%;
+    }
+
+    .planter-back-layer.shape-ring .planter-band,
+    .planter-back-layer.shape-ring .planter-foot {
+      display: none;
+    }
+
+    .planter-back-layer.shape-ring .planter-pattern {
+      bottom: 17%;
+      width: 80%;
+      height: 22%;
+      border-radius: 999px;
+      clip-path: ellipse(50% 44% at 50% 56%);
+      opacity: 0.26;
+    }
+
+    .planter-back-layer.shape-ring .planter-emblem {
+      bottom: 24%;
+      width: 46%;
+      height: 8%;
+      border-radius: 999px;
+      border-width: 1px;
+    }
+
+    .planter-front-layer.shape-ring .planter-front-shell {
+      bottom: 16%;
+      width: 86%;
+      height: 42%;
+      border-radius: 999px;
+      clip-path: inset(52% 0 0 0 round 999px);
+    }
+
+    .planter-front-layer.shape-ring .planter-front-rim {
+      top: 28%;
+      width: 88%;
+      height: 18%;
+      clip-path: inset(48% 0 0 0 round 999px);
+    }
+
+    .planter-front-layer.shape-ring .planter-front-band,
+    .planter-front-layer.shape-ring .planter-front-foot {
+      display: none;
+    }
+
+    .planter-front-layer.shape-ring .planter-front-pattern {
+      bottom: 17%;
+      width: 80%;
+      height: 22%;
+      border-radius: 999px;
+      clip-path: inset(52% 0 0 0 round 999px);
+      opacity: 0.26;
+    }
+
+    .planter-front-layer.shape-ring .planter-front-emblem {
+      bottom: 22%;
+      width: 46%;
+      height: 8%;
+      border-radius: 999px;
+      border-width: 1px;
+    }
+
+    .planter-back-layer.shape-basket .planter-pattern {
+      mix-blend-mode: multiply;
+      opacity: 0.58;
+    }
+
+    .planter-back-layer.shape-basket .planter-emblem,
+    .planter-front-layer.shape-basket .planter-front-emblem {
+      display: none;
+    }
+
+    .planter-front-layer.shape-basket .planter-front-pattern {
+      mix-blend-mode: multiply;
+      opacity: 0.58;
+    }
+
+    .planter-back-layer.shape-basin,
+    .planter-front-layer.shape-basin {
+      bottom: calc(var(--ground-height) - 7.4vh);
+    }
+
+    .planter-back-layer.shape-basin .planter-body {
+      bottom: 14%;
+      width: 82%;
+      height: 52%;
+      border-radius: 999px;
+      clip-path: ellipse(50% 48% at 50% 60%);
+    }
+
+    .planter-back-layer.shape-basin .planter-rim {
+      top: 24%;
+      width: 84%;
+      height: 16%;
+    }
+
+    .planter-back-layer.shape-basin .planter-soil-top {
+      top: 27%;
+      width: 62%;
+      height: 10%;
+    }
+
+    .planter-back-layer.shape-basin .planter-band {
+      bottom: 27%;
+      width: 22%;
+      height: 14%;
+      background: transparent;
+      border: 2px solid var(--planter-band);
+    }
+
+    .planter-back-layer.shape-basin .planter-foot {
+      width: 22%;
+      height: 8%;
+      border-radius: 999px;
+    }
+
+    .planter-back-layer.shape-basin .planter-pattern {
+      bottom: 18%;
+      width: 72%;
+      height: 28%;
+      border-radius: 999px;
+      clip-path: ellipse(50% 48% at 50% 60%);
+      opacity: 0.24;
+    }
+
+    .planter-back-layer.shape-basin .planter-emblem {
+      bottom: 29%;
+      width: 15%;
+      height: 15%;
+      border: 0;
+      background: transparent;
+      box-shadow: inset -7px 0 0 0 var(--planter-emblem);
+    }
+
+    .planter-front-layer.shape-basin .planter-front-shell {
+      bottom: 14%;
+      width: 82%;
+      height: 52%;
+      border-radius: 999px;
+      clip-path: inset(50% 0 0 0 round 999px);
+    }
+
+    .planter-front-layer.shape-basin .planter-front-rim {
+      top: 24%;
+      width: 84%;
+      height: 16%;
+      clip-path: inset(50% 0 0 0 round 999px);
+    }
+
+    .planter-front-layer.shape-basin .planter-front-band {
+      bottom: 27%;
+      width: 22%;
+      height: 14%;
+      background: transparent;
+      border: 2px solid var(--planter-band);
+    }
+
+    .planter-front-layer.shape-basin .planter-front-foot {
+      width: 22%;
+      height: 8%;
+      border-radius: 999px;
+    }
+
+    .planter-front-layer.shape-basin .planter-front-pattern {
+      bottom: 18%;
+      width: 72%;
+      height: 28%;
+      border-radius: 999px;
+      clip-path: inset(50% 0 0 0 round 999px);
+      opacity: 0.24;
+    }
+
+    .planter-front-layer.shape-basin .planter-front-emblem {
+      bottom: 29%;
+      width: 15%;
+      height: 15%;
+      border: 0;
+      background: transparent;
+      box-shadow: inset -7px 0 0 0 var(--planter-emblem);
+    }
+
+    .plant-effects {
+      position: absolute;
+      inset: 0;
+      z-index: 33;
+      pointer-events: none;
+    }
+
+    .plant {
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      transform: translateX(-50%);
+      transform-origin: bottom center;
+      filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.18));
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .plant-accent {
+      position: absolute;
+      display: block;
+      pointer-events: none;
+    }
+
+    .accent-fruit {
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, rgba(255, 235, 210, 0.98), rgba(197, 86, 62, 0.96) 45%, rgba(120, 41, 28, 0.96) 100%);
+      box-shadow: 0 0 10px rgba(197, 86, 62, 0.22);
+    }
+
+    .accent-fruit.sunbloom {
+      background: radial-gradient(circle at 35% 30%, rgba(255, 246, 210, 1), rgba(255, 184, 72, 0.96) 44%, rgba(184, 98, 34, 0.96) 100%);
+      box-shadow: 0 0 12px rgba(255, 184, 72, 0.24);
+    }
+
+    .accent-blossom {
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 50%, rgba(255, 153, 43, 0.96) 0 24%, rgba(255, 213, 107, 0.95) 25% 60%, rgba(255, 244, 214, 0.9) 61% 100%);
+      box-shadow: 0 0 12px rgba(255, 214, 112, 0.3);
+    }
+
+    .accent-spore {
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, rgba(245, 255, 255, 1), rgba(184, 239, 235, 0.95) 44%, rgba(110, 182, 187, 0.88) 100%);
+      box-shadow: 0 0 12px rgba(177, 236, 240, 0.36);
+    }
+
+    .accent-nest {
+      border-radius: 999px;
+      border: 4px solid rgba(111, 80, 50, 0.92);
+      border-top-color: rgba(164, 131, 94, 0.92);
+      background: rgba(64, 44, 26, 0.35);
+      box-shadow: inset 0 2px 0 rgba(214, 176, 134, 0.18);
+    }
+
+    .accent-frond {
+      width: 34px;
+      height: 18px;
+      border-top: 3px solid rgba(187, 241, 230, 0.95);
+      border-radius: 60% 60% 0 0;
+      filter: drop-shadow(0 0 8px rgba(177, 240, 232, 0.32));
+    }
+
+    .ancient-ring {
+      position: absolute;
+      left: 17%;
+      width: 66%;
+      height: 13%;
+      border-radius: 50%;
+      border: 2px solid rgba(173, 232, 255, 0.56);
+      box-shadow: 0 0 16px rgba(173, 232, 255, 0.18);
+      animation: ancientPulse 4.4s ease-in-out infinite;
+    }
+
+    .ancient-ring.upper {
+      bottom: 67%;
+    }
+
+    .ancient-ring.lower {
+      bottom: 53%;
+      animation-delay: -1.7s;
+    }
+
+    .ancient-mote {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(227, 249, 255, 0.9);
+      box-shadow: 0 0 12px rgba(196, 240, 255, 0.55);
+      animation: ancientMoteFloat 4.8s ease-in-out infinite;
+    }
+
+    .anniversary-crown {
+      position: absolute;
+      left: 24%;
+      bottom: 74%;
+      width: 52%;
+      height: 8%;
+      border-radius: 50%;
+      border-top: 2px dashed rgba(255, 244, 189, 0.88);
+      box-shadow: 0 -6px 18px rgba(255, 230, 138, 0.22);
+      animation: anniversaryShimmer 2.6s linear infinite;
+    }
+
+    .environment-effects {
+      position: absolute;
+      inset: 0;
+      z-index: 27;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .season-item {
+      position: absolute;
+      display: block;
+      pointer-events: none;
+    }
+
+    .season-petal {
+      width: 13px;
+      height: 9px;
+      border-radius: 60% 60% 60% 10%;
+      background: linear-gradient(to bottom, rgba(255, 223, 235, 0.95), rgba(255, 176, 209, 0.88));
+      animation: seasonalDrift linear infinite;
+    }
+
+    .season-leaf {
+      width: 16px;
+      height: 10px;
+      border-radius: 80% 0 80% 0;
+      background: linear-gradient(to bottom, rgba(255, 204, 114, 0.95), rgba(201, 105, 46, 0.9));
+      animation: seasonalDrift linear infinite;
+    }
+
+    .season-pollen {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 241, 184, 0.72);
+      box-shadow: 0 0 8px rgba(255, 241, 184, 0.42);
+      animation: pollenFloat ease-in-out infinite;
+    }
+
+    .season-firefly {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(254, 246, 138, 0.96);
+      box-shadow: 0 0 14px rgba(254, 246, 138, 0.78);
+      animation: fireflyDance ease-in-out infinite;
+    }
+
+    .season-sparkle {
+      width: 10px;
+      height: 10px;
+      background: transparent;
+      animation: sparkleTwinkle ease-in-out infinite;
+    }
+
+    .season-sparkle::before,
+    .season-sparkle::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(220, 246, 255, 0.9);
+      border-radius: 999px;
+    }
+
+    .season-sparkle::before {
+      width: 10px;
+      height: 2px;
+    }
+
+    .season-sparkle::after {
+      width: 2px;
+      height: 10px;
+    }
+
+    .rain-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.7s ease;
+      z-index: 40;
+    }
+
+    .rain-layer.active {
+      opacity: 1;
+    }
+
+    .rain-drop {
+      position: absolute;
+      top: -14%;
+      width: 2px;
+      height: 72px;
+      border-radius: 999px;
+      background: linear-gradient(to bottom, rgba(255, 255, 255, 0), rgba(205, 235, 255, 0.85));
+      animation: rainFall linear infinite;
+    }
+
+    @keyframes driftRight {
+      from {
+        transform: translateX(-25vw);
+      }
+
+      to {
+        transform: translateX(125vw);
+      }
+    }
+
+    @keyframes shootingStarFly {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 0, 0) rotate(-24deg) scaleX(0.7);
+      }
+
+      12% {
+        opacity: 1;
+      }
+
+      100% {
+        opacity: 0;
+        transform: translate3d(240px, 170px, 0) rotate(-24deg) scaleX(1.15);
+      }
+    }
+
+    @keyframes ancientPulse {
+      0% {
+        opacity: 0.42;
+        transform: scale(0.96);
+      }
+
+      50% {
+        opacity: 0.86;
+        transform: scale(1.02);
+      }
+
+      100% {
+        opacity: 0.42;
+        transform: scale(0.96);
+      }
+    }
+
+    @keyframes ancientMoteFloat {
+      0% {
+        transform: translate3d(0, 0, 0);
+        opacity: 0.35;
+      }
+
+      50% {
+        transform: translate3d(0, -14px, 0);
+        opacity: 1;
+      }
+
+      100% {
+        transform: translate3d(0, 0, 0);
+        opacity: 0.35;
+      }
+    }
+
+    @keyframes anniversaryShimmer {
+      0% {
+        opacity: 0.35;
+      }
+
+      50% {
+        opacity: 1;
+      }
+
+      100% {
+        opacity: 0.35;
+      }
+    }
+
+    @keyframes seasonalDrift {
+      0% {
+        transform: translate3d(0, -12vh, 0) rotate(0deg);
+        opacity: 0;
+      }
+
+      10% {
+        opacity: 1;
+      }
+
+      100% {
+        transform: translate3d(7vw, 112vh, 0) rotate(320deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes pollenFloat {
+      0% {
+        transform: translate3d(0, 0, 0) scale(0.9);
+        opacity: 0.2;
+      }
+
+      50% {
+        transform: translate3d(16px, -16px, 0) scale(1.05);
+        opacity: 0.8;
+      }
+
+      100% {
+        transform: translate3d(-12px, 10px, 0) scale(0.92);
+        opacity: 0.24;
+      }
+    }
+
+    @keyframes fireflyDance {
+      0% {
+        transform: translate3d(0, 0, 0) scale(0.8);
+        opacity: 0.18;
+      }
+
+      40% {
+        transform: translate3d(14px, -18px, 0) scale(1);
+        opacity: 1;
+      }
+
+      70% {
+        transform: translate3d(-8px, -8px, 0) scale(0.92);
+        opacity: 0.5;
+      }
+
+      100% {
+        transform: translate3d(0, 0, 0) scale(0.8);
+        opacity: 0.18;
+      }
+    }
+
+    @keyframes sparkleTwinkle {
+      0% {
+        transform: scale(0.75);
+        opacity: 0.2;
+      }
+
+      50% {
+        transform: scale(1.08);
+        opacity: 1;
+      }
+
+      100% {
+        transform: scale(0.75);
+        opacity: 0.2;
+      }
+    }
+
+    @keyframes ufoFlyby {
+      0% {
+        opacity: 0;
+        transform: translateX(0) translateY(0) scale(0.92);
+      }
+
+      8% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 1;
+        transform: translateX(calc(55vw + 120px)) translateY(-10px) scale(1);
+      }
+
+      100% {
+        opacity: 0;
+        transform: translateX(calc(120vw + 260px)) translateY(8px) scale(0.95);
+      }
+    }
+
+    @keyframes rainFall {
+      from {
+        transform: translate3d(0, -10vh, 0) rotate(11deg);
+      }
+
+      to {
+        transform: translate3d(-10vw, 115vh, 0) rotate(11deg);
+      }
+    }
+
+    @keyframes plantSway {
+      0% {
+        transform: translateX(-50%) rotate(-1.2deg);
+      }
+
+      50% {
+        transform: translateX(-50%) rotate(1.2deg);
+      }
+
+      100% {
+        transform: translateX(-50%) rotate(-1.2deg);
+      }
+    }
+
+    @media (max-width: 800px) {
+      .header {
+        top: calc(var(--safe-top) + 20px);
+        left: calc(var(--safe-left) + 20px);
+        right: calc(var(--safe-right) + 20px);
+        max-width: none;
+      }
+
+      .weather-card {
+        top: auto;
+        right: calc(var(--safe-right) + 20px);
+        bottom: calc(var(--safe-bottom) + 210px);
+      }
+
+      .control-panel {
+        left: calc(var(--safe-left) + 20px);
+        right: calc(var(--safe-right) + 20px);
+        bottom: calc(var(--safe-bottom) + 20px);
+        width: auto;
+        max-height: min(62dvh, 520px);
+        padding: 16px;
+      }
+
+      .stat-row,
+      .select-row {
+        grid-template-columns: 1fr;
+      }
+
+      .plant-wrap {
+        width: min(42vw, 220px);
+        bottom: calc(var(--ground-height) - 0.5vh);
+      }
+
+      .planter-back-layer,
+      .planter-front-layer {
+        width: min(38vw, 200px);
+        height: min(16vh, 122px);
+        bottom: calc(var(--ground-height) - 7vh);
+      }
+
+      .planter-back-layer.shape-ring,
+      .planter-front-layer.shape-ring {
+        width: min(44vw, 226px);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .header {
+        top: calc(var(--safe-top) + 16px);
+        left: calc(var(--safe-left) + 16px);
+        right: auto;
+        max-width: none;
+      }
+
+      .brand-badge {
+        padding: 7px 10px;
+        margin-bottom: 14px;
+      }
+
+      .brand {
+        gap: 8px;
+      }
+
+      .brand-logo {
+        width: 22px;
+        height: 22px;
+        flex-basis: 22px;
+      }
+
+      .brand-name {
+        font-size: 0.82rem;
+      }
+
+      .brand-tag {
+        display: none;
+      }
+
+      .weather-card {
+        top: calc(var(--safe-top) + 16px);
+        right: calc(var(--safe-right) + 16px);
+        bottom: auto;
+        min-width: 136px;
+        padding: 10px 12px;
+        gap: 10px;
+        border-radius: 18px;
+      }
+
+      .weather-icon {
+        width: 40px;
+        height: 40px;
+        flex-basis: 40px;
+      }
+
+      .weather-label {
+        font-size: 0.66rem;
+      }
+
+      .weather-value {
+        font-size: 0.95rem;
+      }
+
+      .weather-time {
+        font-size: 0.92rem;
+      }
+
+      .control-panel {
+        left: calc(var(--safe-left) + 16px);
+        right: calc(var(--safe-right) + 16px);
+        bottom: calc(var(--safe-bottom) + 16px);
+        max-height: min(58dvh, 470px);
+        padding: 14px;
+      }
+
+      .panel-header {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        margin: -14px -14px 10px;
+        padding: 14px 14px 10px;
+        background: linear-gradient(to bottom, rgba(18, 33, 57, 0.96), rgba(18, 33, 57, 0.88));
+        backdrop-filter: blur(14px);
+      }
+
+      .panel-grid {
+        padding-bottom: 56px;
+        padding-right: 2px;
+      }
+
+      .panel-sheet-handle {
+        display: block;
+      }
+
+      .panel-scroll-fade {
+        display: block;
+        left: 14px;
+        right: 14px;
+        bottom: 14px;
+      }
+
+      .control-panel.is-collapsed .panel-scroll-fade {
+        display: none;
+      }
+
+      .start-stack {
+        transform: none;
+      }
+
+      .start-card,
+      .start-preview {
+        border-radius: 18px;
+      }
+
+      .planter-back-layer,
+      .planter-front-layer {
+        width: min(45vw, 184px);
+        height: min(15vh, 112px);
+      }
+
+      .planter-back-layer.shape-ring,
+      .planter-front-layer.shape-ring {
+        width: min(52vw, 206px);
+      }
+    }
+
+    @media (max-width: 420px) {
+      .header {
+        right: auto;
+      }
+
+      .weather-card {
+        right: calc(var(--safe-right) + 12px);
+        top: calc(var(--safe-top) + 12px);
+        min-width: 124px;
+        padding: 9px 10px;
+        gap: 8px;
+      }
+
+      .weather-icon {
+        width: 36px;
+        height: 36px;
+        flex-basis: 36px;
+      }
+
+      .weather-label {
+        display: none;
+      }
+
+      .weather-value {
+        font-size: 0.9rem;
+      }
+
+      .weather-time {
+        margin-top: 1px;
+        font-size: 0.86rem;
+      }
+
+      .control-panel {
+        left: calc(var(--safe-left) + 12px);
+        right: calc(var(--safe-right) + 12px);
+        bottom: calc(var(--safe-bottom) + 12px);
+        max-height: min(56dvh, 440px);
+        padding: 12px;
+      }
+
+      .panel-header {
+        margin: -12px -12px 8px;
+        padding: 12px 12px 8px;
+      }
+
+      .panel-sheet-handle {
+        margin-bottom: 10px;
+      }
+
+      .panel-scroll-fade {
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+      }
+
+      .start-overlay {
+        align-items: flex-start;
+      }
+
+      .start-stack {
+        margin-top: 8vh;
+      }
+
+      .start-card {
+        padding: 20px 18px;
+      }
+
+      .start-preview {
+        padding: 14px 16px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+
+  <script>
+    const STORAGE_KEY = "planet-plant-start-date";
+    const THEME_KEY = "planet-plant-theme";
+    const PLANT_FAMILY_KEY = "planet-plant-family";
+    const PLANTER_KEY = "planet-plant-planter";
+    const PANEL_COLLAPSED_KEY = "planet-plant-panel-collapsed";
+    const UFO_HOUR_KEY = "planet-plant-last-ufo-hour";
+    const DAY_IN_MS = 24 * 60 * 60 * 1000;
+
+    const WORLD_THEMES = {
+      meadow: {
+        label: "Meadow",
+        horizonMain: "rgba(255, 211, 153, 0.62)",
+        horizonLeft: "rgba(255, 255, 255, 0.18)",
+        horizonRight: "rgba(255, 255, 255, 0.14)",
+        haze: "rgba(220, 245, 229, 0.36)",
+        hillBack: ["#7aa95a", "#88b765", "#6f9f50", "#86b663"],
+        hillFront: ["#50773d", "#5d8646", "#476d37", "#608b49", "#436632"],
+        grass: ["#35592f", "#284825"],
+        grassHighlight: "rgba(115, 163, 82, 0.28)",
+        soil: ["#2f2218", "#402d1f", "#2a1b13"]
+      },
+      canyon: {
+        label: "Canyon",
+        horizonMain: "rgba(255, 192, 140, 0.66)",
+        horizonLeft: "rgba(255, 232, 209, 0.16)",
+        horizonRight: "rgba(255, 214, 176, 0.14)",
+        haze: "rgba(255, 220, 189, 0.3)",
+        hillBack: ["#bb8f68", "#c49d72", "#aa7a54", "#d0a67c"],
+        hillFront: ["#8f603c", "#9c6d46", "#7b5031", "#aa7448", "#70462c"],
+        grass: ["#7e7140", "#625629"],
+        grassHighlight: "rgba(214, 180, 94, 0.26)",
+        soil: ["#4c311f", "#67422a", "#3b2316"]
+      },
+      forest: {
+        label: "Forest",
+        horizonMain: "rgba(174, 230, 187, 0.42)",
+        horizonLeft: "rgba(226, 255, 233, 0.16)",
+        horizonRight: "rgba(184, 230, 206, 0.14)",
+        haze: "rgba(198, 237, 216, 0.32)",
+        hillBack: ["#4f8e61", "#5d9c71", "#437c54", "#6ba67d"],
+        hillFront: ["#2d5c3b", "#356848", "#244f33", "#3a7351", "#1f432b"],
+        grass: ["#2f5c34", "#214529"],
+        grassHighlight: "rgba(102, 182, 118, 0.24)",
+        soil: ["#252319", "#323125", "#1d1d15"]
+      }
+    };
+
+    const DAY_STAGE_RANGES = [
+      { minDay: 0, maxDay: 1, stageKey: "seed" },
+      { minDay: 2, maxDay: 3, stageKey: "sprout" },
+      { minDay: 4, maxDay: 7, stageKey: "small" },
+      { minDay: 8, maxDay: 14, stageKey: "medium" },
+      { minDay: 15, maxDay: 25, stageKey: "large" },
+      { minDay: 26, maxDay: Infinity, stageKey: "tree" }
+    ];
+
+    const PLANT_FAMILIES = {
+      classic: {
+        label: "Classic",
+        note: "Balanced and familiar, built around the original seed-to-tree journey.",
+        matureLabels: ["Young Tree", "Maturing Tree", "Old Orchard"],
+        seasonalLabels: {
+          spring: ["Spring Tree", "Spring Orchard", "Spring Elder"],
+          summer: ["Summer Canopy", "Summer Orchard", "Summer Elder"],
+          autumn: ["Autumn Tree", "Harvest Orchard", "Autumn Elder"],
+          winter: ["Winter Tree", "Winter Orchard", "Winter Elder"]
+        },
+        ancientLabels: ["Ancient Tree", "Wise Tree", "Mythic Orchard"],
+        stages: {
+          seed: { image: "assets/plants/classic/seed.png", label: "Seed", size: 0.12, filter: "none" },
+          sprout: { image: "assets/plants/classic/sprout.png", label: "Sprout", size: 0.2, filter: "none" },
+          small: { image: "assets/plants/classic/small.png", label: "Small Plant", size: 0.31, filter: "none" },
+          medium: { image: "assets/plants/classic/medium.png", label: "Medium Plant", size: 0.44, filter: "none" },
+          large: { image: "assets/plants/classic/large.png", label: "Large Plant", size: 0.58, filter: "none" },
+          tree: { image: "assets/plants/classic/tree.png", label: "Tree", size: 0.72, filter: "none" }
+        },
+        variantStages: {
+          mature: [
+            { image: "assets/plants/classic/mature-1.png", label: "Young Tree", size: 0.72, filter: "none" },
+            { image: "assets/plants/classic/mature-2.png", label: "Maturing Tree", size: 0.76, filter: "none" },
+            { image: "assets/plants/classic/mature-3.png", label: "Old Orchard", size: 0.8, filter: "none" }
+          ],
+          elder: [
+            { image: "assets/plants/classic/elder-1.png", label: "Spring Tree", size: 0.84, filter: "none" },
+            { image: "assets/plants/classic/elder-2.png", label: "Spring Orchard", size: 0.89, filter: "none" },
+            { image: "assets/plants/classic/elder-3.png", label: "Spring Elder", size: 0.94, filter: "none" }
+          ],
+          ancient: [
+            { image: "assets/plants/classic/ancient-1.png", label: "Ancient Tree", size: 0.98, filter: "none" },
+            { image: "assets/plants/classic/ancient-2.png", label: "Wise Tree", size: 1.03, filter: "none" },
+            { image: "assets/plants/classic/ancient-3.png", label: "Mythic Orchard", size: 1.08, filter: "none" }
+          ]
+        }
+      },
+      sunbloom: {
+        label: "Sunbloom",
+        note: "A warmer, brighter family that leans golden as it matures.",
+        matureLabels: ["Blooming Tree", "Sun Orchard", "Golden Sun Tree"],
+        seasonalLabels: {
+          spring: ["Spring Sunbloom", "Bloom Garden", "Radiant Spring Sunbloom"],
+          summer: ["Summer Sunbloom", "Sun Festival", "Radiant Summer Sunbloom"],
+          autumn: ["Harvest Sunbloom", "Golden Harvest", "Harvest Elder Sunbloom"],
+          winter: ["Winter Sunbloom", "Warm Winter Bloom", "Winter Elder Sunbloom"]
+        },
+        ancientLabels: ["Ancient Sunbloom", "Solar Sunbloom", "Celestial Sunbloom"],
+        stages: {
+          seed: { image: "assets/plants/sunbloom/seed.png", label: "Sun Seed", size: 0.11, filter: "none" },
+          sprout: { image: "assets/plants/sunbloom/sprout.png", label: "Sun Sprout", size: 0.19, filter: "none" },
+          small: { image: "assets/plants/sunbloom/small.png", label: "Sunbloom", size: 0.29, filter: "none" },
+          medium: { image: "assets/plants/sunbloom/medium.png", label: "Sunbloom Grove", size: 0.42, filter: "none" },
+          large: { image: "assets/plants/sunbloom/large.png", label: "Sunbloom Canopy", size: 0.56, filter: "none" },
+          tree: { image: "assets/plants/sunbloom/tree.png", label: "Sun Tree", size: 0.7, filter: "none" }
+        },
+        variantStages: {
+          mature: [
+            { image: "assets/plants/sunbloom/mature-1.png", label: "Blooming Tree", size: 0.7, filter: "none" },
+            { image: "assets/plants/sunbloom/mature-2.png", label: "Sun Orchard", size: 0.75, filter: "none" },
+            { image: "assets/plants/sunbloom/mature-3.png", label: "Golden Sun Tree", size: 0.8, filter: "none" }
+          ],
+          elder: [
+            { image: "assets/plants/sunbloom/elder-1.png", label: "Spring Sunbloom", size: 0.85, filter: "none" },
+            { image: "assets/plants/sunbloom/elder-2.png", label: "Bloom Garden", size: 0.91, filter: "none" },
+            { image: "assets/plants/sunbloom/elder-3.png", label: "Radiant Spring Sunbloom", size: 0.97, filter: "none" }
+          ],
+          ancient: [
+            { image: "assets/plants/sunbloom/ancient-1.png", label: "Ancient Sunbloom", size: 1.01, filter: "none" },
+            { image: "assets/plants/sunbloom/ancient-2.png", label: "Solar Sunbloom", size: 1.07, filter: "none" },
+            { image: "assets/plants/sunbloom/ancient-3.png", label: "Celestial Sunbloom", size: 1.13, filter: "none" }
+          ]
+        }
+      },
+      moonfern: {
+        label: "Moonfern",
+        note: "A cooler family with silvery greens that feels softer at night.",
+        matureLabels: ["Moonfern Tree", "Silver Moonfern", "Moonfern Grove"],
+        seasonalLabels: {
+          spring: ["Soft Moonfern", "Silver Moonfern", "Spring Elder Moonfern"],
+          summer: ["Night Moonfern", "Luminous Moonfern", "Summer Elder Moonfern"],
+          autumn: ["Duskhaze Moonfern", "Duskgrove Moonfern", "Autumn Elder Moonfern"],
+          winter: ["Winter Moonfern", "Frost Moonfern", "Winter Elder Moonfern"]
+        },
+        ancientLabels: ["Ancient Moonfern", "Astral Moonfern", "Cathedral Moonfern"],
+        stages: {
+          seed: { image: "assets/plants/moonfern/seed.png", label: "Moon Seed", size: 0.11, filter: "none" },
+          sprout: { image: "assets/plants/moonfern/sprout.png", label: "Moonfern Sprout", size: 0.18, filter: "none" },
+          small: { image: "assets/plants/moonfern/small.png", label: "Moonfern", size: 0.29, filter: "none" },
+          medium: { image: "assets/plants/moonfern/medium.png", label: "Moonfern Branch", size: 0.41, filter: "none" },
+          large: { image: "assets/plants/moonfern/large.png", label: "Moonfern Canopy", size: 0.55, filter: "none" },
+          tree: { image: "assets/plants/moonfern/tree.png", label: "Moonfern Tree", size: 0.69, filter: "none" }
+        },
+        variantStages: {
+          mature: [
+            { image: "assets/plants/moonfern/mature-1.png", label: "Moonfern Tree", size: 0.69, filter: "none" },
+            { image: "assets/plants/moonfern/mature-2.png", label: "Silver Moonfern", size: 0.75, filter: "none" },
+            { image: "assets/plants/moonfern/mature-3.png", label: "Moonfern Grove", size: 0.81, filter: "none" }
+          ],
+          elder: [
+            { image: "assets/plants/moonfern/elder-1.png", label: "Soft Moonfern", size: 0.87, filter: "none" },
+            { image: "assets/plants/moonfern/elder-2.png", label: "Silver Moonfern", size: 0.94, filter: "none" },
+            { image: "assets/plants/moonfern/elder-3.png", label: "Spring Elder Moonfern", size: 1, filter: "none" }
+          ],
+          ancient: [
+            { image: "assets/plants/moonfern/ancient-1.png", label: "Ancient Moonfern", size: 1.04, filter: "none" },
+            { image: "assets/plants/moonfern/ancient-2.png", label: "Astral Moonfern", size: 1.1, filter: "none" },
+            { image: "assets/plants/moonfern/ancient-3.png", label: "Cathedral Moonfern", size: 1.16, filter: "none" }
+          ]
+        }
+      }
+    };
+
+    const PLANTER_BASES = {
+      terracotta: {
+        label: "Terracotta Pot",
+        note: "Warm clay with dark garden soil for the classic starter look.",
+        shape: "pot",
+        shop: {
+          sku: "planter.terracotta",
+          collection: "starter",
+          unlockType: "free",
+          ownedByDefault: true
+        },
+        palette: {
+          glow: "rgba(0, 0, 0, 0)",
+          mainTop: "#d78c60",
+          mainMid: "#b7663c",
+          mainBottom: "#8a4626",
+          rimTop: "#efb489",
+          rimBottom: "#c8754b",
+          soilTop: "#5b3923",
+          soilBottom: "#3a2317",
+          band: "rgba(255, 236, 214, 0.28)",
+          footTop: "#9b552d",
+          footBottom: "#6c341b",
+          detail: "rgba(255, 226, 195, 0.34)",
+          pattern: "transparent",
+          emblem: "rgba(255, 239, 214, 0.18)",
+          edge: "rgba(107, 56, 30, 0.42)"
+        }
+      },
+      stoneRing: {
+        label: "Stone Ring",
+        note: "A low natural bed that blends into outdoor scenes more like a garden border.",
+        shape: "ring",
+        shop: {
+          sku: "planter.stone_ring",
+          collection: "starter",
+          unlockType: "free",
+          ownedByDefault: true
+        },
+        palette: {
+          glow: "rgba(0, 0, 0, 0)",
+          mainTop: "#97968f",
+          mainMid: "#79786f",
+          mainBottom: "#5e5b54",
+          rimTop: "#c4c2bb",
+          rimBottom: "#8c897f",
+          soilTop: "#56412f",
+          soilBottom: "#36261b",
+          band: "rgba(139, 175, 118, 0.38)",
+          footTop: "#6e685f",
+          footBottom: "#4d4a44",
+          detail: "rgba(255, 255, 255, 0.18)",
+          pattern: "radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.18) 0 4px, transparent 5px), radial-gradient(circle at 72% 38%, rgba(255, 255, 255, 0.12) 0 3px, transparent 4px), radial-gradient(circle at 58% 72%, rgba(0, 0, 0, 0.14) 0 5px, transparent 6px)",
+          emblem: "rgba(133, 171, 113, 0.78)",
+          edge: "rgba(78, 76, 70, 0.42)"
+        }
+      },
+      sunBasket: {
+        label: "Sun Basket",
+        note: "A woven golden planter that feels bright and cozy for warmer families.",
+        shape: "basket",
+        shop: {
+          sku: "planter.sun_basket",
+          collection: "sun-garden-pack",
+          unlockType: "premium",
+          ownedByDefault: false
+        },
+        palette: {
+          glow: "rgba(255, 215, 120, 0.08)",
+          mainTop: "#cea15b",
+          mainMid: "#b2813f",
+          mainBottom: "#88602c",
+          rimTop: "#efcc8e",
+          rimBottom: "#bf8d4d",
+          soilTop: "#5d3b23",
+          soilBottom: "#3d2415",
+          band: "rgba(255, 237, 200, 0.22)",
+          footTop: "#9a7233",
+          footBottom: "#6c4e21",
+          detail: "rgba(255, 245, 220, 0.28)",
+          pattern: "repeating-linear-gradient(90deg, rgba(91, 58, 18, 0.46) 0 6px, rgba(0, 0, 0, 0) 6px 12px), repeating-linear-gradient(0deg, rgba(255, 229, 178, 0.24) 0 5px, rgba(0, 0, 0, 0) 5px 10px)",
+          emblem: "rgba(255, 237, 206, 0.24)",
+          edge: "rgba(105, 73, 33, 0.44)"
+        }
+      },
+      moonBasin: {
+        label: "Moon Basin",
+        note: "A smooth silver bowl with a soft lunar glow for dreamier night scenes.",
+        shape: "basin",
+        shop: {
+          sku: "planter.moon_basin",
+          collection: "night-garden-pack",
+          unlockType: "premium",
+          ownedByDefault: false
+        },
+        palette: {
+          glow: "rgba(145, 205, 255, 0.2)",
+          mainTop: "#a5b5cf",
+          mainMid: "#7f90af",
+          mainBottom: "#5d6c88",
+          rimTop: "#dce9ff",
+          rimBottom: "#9eadca",
+          soilTop: "#4a372d",
+          soilBottom: "#2f201b",
+          band: "rgba(208, 227, 255, 0.46)",
+          footTop: "#7b8ca8",
+          footBottom: "#58667e",
+          detail: "rgba(255, 255, 255, 0.28)",
+          pattern: "linear-gradient(to right, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0))",
+          emblem: "rgba(220, 236, 255, 0.88)",
+          edge: "rgba(73, 86, 108, 0.42)"
+        }
+      }
+    };
+
+    const CLOUDS = [
+      { className: "far", top: "12%", width: "180px", duration: "125s", delay: "-18s" },
+      { className: "far", top: "27%", width: "145px", duration: "145s", delay: "-72s" },
+      { className: "near", top: "18%", width: "245px", duration: "80s", delay: "-26s" },
+      { className: "near", top: "39%", width: "220px", duration: "94s", delay: "-54s" }
+    ];
+
+    const BIRDS = [
+      { top: "20%", width: "92px", duration: "34s", delay: "-8s", scale: 1, className: "low" },
+      { top: "32%", width: "80px", duration: "42s", delay: "-24s", scale: 0.86, className: "mid" },
+      { top: "12%", width: "70px", duration: "48s", delay: "-18s", scale: 0.72, className: "high" }
+    ];
+
+    let weatherMode = "Clear";
+    let weatherTimer = 0;
+    let panelDrag = null;
+
+    function getSavedValue(key, fallback) {
+      const value = localStorage.getItem(key);
+      return value || fallback;
+    }
+
+    function getSavedStartDate() {
+      const value = localStorage.getItem(STORAGE_KEY);
+      return value ? Number(value) : null;
+    }
+
+    function saveStartDate(timestamp) {
+      localStorage.setItem(STORAGE_KEY, String(timestamp));
+    }
+
+    function clearStartDate() {
+      localStorage.removeItem(STORAGE_KEY);
+    }
+
+    function getWorldThemeId() {
+      const saved = getSavedValue(THEME_KEY, "meadow");
+      return WORLD_THEMES[saved] ? saved : "meadow";
+    }
+
+    function saveWorldTheme(themeId) {
+      localStorage.setItem(THEME_KEY, WORLD_THEMES[themeId] ? themeId : "meadow");
+    }
+
+    function getPlantFamilyId() {
+      const saved = getSavedValue(PLANT_FAMILY_KEY, "classic");
+      return PLANT_FAMILIES[saved] ? saved : "classic";
+    }
+
+    function savePlantFamily(familyId) {
+      localStorage.setItem(PLANT_FAMILY_KEY, PLANT_FAMILIES[familyId] ? familyId : "classic");
+    }
+
+    function getPlanterId() {
+      const saved = getSavedValue(PLANTER_KEY, "terracotta");
+      return PLANTER_BASES[saved] ? saved : "terracotta";
+    }
+
+    function savePlanter(planterId) {
+      localStorage.setItem(PLANTER_KEY, PLANTER_BASES[planterId] ? planterId : "terracotta");
+    }
+
+    function isPanelCollapsed() {
+      return localStorage.getItem(PANEL_COLLAPSED_KEY) === "true";
+    }
+
+    function savePanelCollapsed(isCollapsed) {
+      localStorage.setItem(PANEL_COLLAPSED_KEY, String(Boolean(isCollapsed)));
+    }
+
+    function shouldUseCompactPanel() {
+      return window.innerWidth <= 560;
+    }
+
+    function startGrowth() {
+      saveStartDate(Date.now());
+      if (shouldUseCompactPanel()) {
+        savePanelCollapsed(true);
+      }
+      renderApp();
+    }
+
+    function resetGrowth() {
+      clearStartDate();
+      if (shouldUseCompactPanel()) {
+        savePanelCollapsed(false);
+      }
+      renderApp();
+    }
+
+    function getStartDate() {
+      return getSavedStartDate();
+    }
+
+    function getElapsedPlantDay(startDate) {
+      if (!startDate) {
+        return 0;
+      }
+
+      const elapsed = Math.floor((Date.now() - startDate) / DAY_IN_MS);
+      return Math.max(0, elapsed);
+    }
+
+    function getPlantDay(startDate) {
+      return getElapsedPlantDay(startDate);
+    }
+
+    function getStageKey(day) {
+      return DAY_STAGE_RANGES.find((stage) => day >= stage.minDay && day <= stage.maxDay).stageKey;
+    }
+
+    function getPlantStage(day, familyId = getPlantFamilyId()) {
+      const family = PLANT_FAMILIES[familyId];
+      const stageKey = getStageKey(day);
+      return family.stages[stageKey];
+    }
+
+    function getVariantStage(familyId, group, tier) {
+      if (!group || tier <= 0) {
+        return null;
+      }
+
+      const family = PLANT_FAMILIES[familyId];
+      const stages = family.variantStages[group];
+      return stages ? stages[tier - 1] || null : null;
+    }
+
+    function getSeasonKey(now) {
+      const month = now.getMonth();
+
+      if (month >= 2 && month <= 4) {
+        return "spring";
+      }
+
+      if (month >= 5 && month <= 7) {
+        return "summer";
+      }
+
+      if (month >= 8 && month <= 10) {
+        return "autumn";
+      }
+
+      return "winter";
+    }
+
+    function getEvolutionProfile(day, now, familyId) {
+      const family = PLANT_FAMILIES[familyId];
+      const season = getSeasonKey(now);
+
+      if (day < 27) {
+        return {
+          phase: "growth",
+          season,
+          stageGroup: null,
+          stageTier: 0,
+          accentTier: 0,
+          label: getPlantStage(day, familyId).label,
+          exactAnniversary: false
+        };
+      }
+
+      if (day < 50) {
+        return {
+          phase: "mature",
+          season,
+          stageGroup: "mature",
+          stageTier: 1,
+          accentTier: 1,
+          label: family.matureLabels[0],
+          exactAnniversary: false
+        };
+      }
+
+      if (day < 75) {
+        return {
+          phase: "mature",
+          season,
+          stageGroup: "mature",
+          stageTier: 2,
+          accentTier: 2,
+          label: family.matureLabels[1],
+          exactAnniversary: false
+        };
+      }
+
+      if (day < 100) {
+        return {
+          phase: "mature",
+          season,
+          stageGroup: "mature",
+          stageTier: 3,
+          accentTier: 3,
+          label: family.matureLabels[2],
+          exactAnniversary: false
+        };
+      }
+
+      if (day < 180) {
+        return {
+          phase: "seasonal",
+          season,
+          stageGroup: "elder",
+          stageTier: 1,
+          accentTier: 4,
+          label: family.seasonalLabels[season][0],
+          exactAnniversary: false
+        };
+      }
+
+      if (day < 265) {
+        return {
+          phase: "seasonal",
+          season,
+          stageGroup: "elder",
+          stageTier: 2,
+          accentTier: 5,
+          label: family.seasonalLabels[season][1],
+          exactAnniversary: false
+        };
+      }
+
+      if (day < 365) {
+        return {
+          phase: "seasonal",
+          season,
+          stageGroup: "elder",
+          stageTier: 3,
+          accentTier: 6,
+          label: family.seasonalLabels[season][2],
+          exactAnniversary: false
+        };
+      }
+
+      if (day < 500) {
+        return {
+          phase: "ancient",
+          season,
+          stageGroup: "ancient",
+          stageTier: 1,
+          accentTier: 6,
+          label: family.ancientLabels[0],
+          exactAnniversary: day % 365 === 0
+        };
+      }
+
+      if (day < 730) {
+        return {
+          phase: "ancient",
+          season,
+          stageGroup: "ancient",
+          stageTier: 2,
+          accentTier: 6,
+          label: family.ancientLabels[1],
+          exactAnniversary: day % 365 === 0
+        };
+      }
+
+      return {
+        phase: "ancient",
+        season,
+        stageGroup: "ancient",
+        stageTier: 3,
+        accentTier: 6,
+        label: family.ancientLabels[2],
+        exactAnniversary: day % 365 === 0
+      };
+    }
+
+    function setLayerMarkup(elementId, signature, markup) {
+      const element = document.getElementById(elementId);
+
+      if (!element) {
+        return;
+      }
+
+      if (element.dataset.signature === signature) {
+        return;
+      }
+
+      element.dataset.signature = signature;
+      element.innerHTML = markup;
+    }
+
+    function buildAccentMarkup(items) {
+      return items.map((item) => {
+        const width = item.width || item.size;
+        const height = item.height || item.size;
+        const transform = item.rotate ? `rotate(${item.rotate}deg)` : "none";
+        return `<span class="plant-accent ${item.className}" style="left:${item.left}%; bottom:${item.bottom}%; width:${width}px; height:${height}px; transform:${transform}; animation-delay:${item.delay || 0}s;"></span>`;
+      }).join("");
+    }
+
+    function buildPlantEffectsMarkup(evolution, familyId) {
+      if (evolution.phase === "growth") {
+        return "";
+      }
+
+      const familyAccents = {
+        classic: [
+          { className: "accent-fruit", left: 31, bottom: 63, size: 15 },
+          { className: "accent-fruit", left: 56, bottom: 66, size: 14 },
+          { className: "accent-fruit", left: 44, bottom: 73, size: 15 },
+          { className: "accent-fruit", left: 36, bottom: 57, size: 14 },
+          { className: "accent-fruit", left: 61, bottom: 58, size: 15 },
+          { className: "accent-nest", left: 46, bottom: 48, width: 34, height: 16 }
+        ],
+        sunbloom: [
+          { className: "accent-blossom", left: 26, bottom: 64, size: 22 },
+          { className: "accent-blossom", left: 48, bottom: 72, size: 24 },
+          { className: "accent-blossom", left: 63, bottom: 63, size: 22 },
+          { className: "accent-blossom", left: 36, bottom: 56, size: 20 },
+          { className: "accent-blossom", left: 56, bottom: 56, size: 20 },
+          { className: "accent-fruit sunbloom", left: 45, bottom: 47, size: 14 }
+        ],
+        moonfern: [
+          { className: "accent-spore", left: 28, bottom: 66, size: 14 },
+          { className: "accent-spore", left: 52, bottom: 73, size: 16 },
+          { className: "accent-spore", left: 66, bottom: 62, size: 14 },
+          { className: "accent-spore", left: 42, bottom: 58, size: 13 },
+          { className: "accent-frond", left: 32, bottom: 55, width: 32, height: 16, rotate: -18 },
+          { className: "accent-frond", left: 54, bottom: 52, width: 34, height: 16, rotate: 16 }
+        ]
+      };
+
+      const tierCount = evolution.accentTier === 1
+        ? 2
+        : evolution.accentTier === 2
+          ? 4
+          : evolution.accentTier === 3
+            ? 6
+            : evolution.accentTier === 4
+              ? 4
+              : evolution.accentTier === 5
+                ? 5
+                : 6;
+      let markup = buildAccentMarkup(familyAccents[familyId].slice(0, tierCount));
+
+      if (evolution.phase === "ancient") {
+        const motes = [
+          { className: "ancient-mote", left: 28, bottom: 70, size: 8, delay: 0 },
+          { className: "ancient-mote", left: 50, bottom: 77, size: 8, delay: -1.3 },
+          { className: "ancient-mote", left: 68, bottom: 68, size: 8, delay: -2.1 },
+          { className: "ancient-mote", left: 38, bottom: 58, size: 8, delay: -0.6 },
+          { className: "ancient-mote", left: 60, bottom: 57, size: 8, delay: -1.8 }
+        ];
+
+        markup += `
+          <span class="ancient-ring upper"></span>
+          <span class="ancient-ring lower"></span>
+          ${buildAccentMarkup(motes)}
+          ${evolution.exactAnniversary ? '<span class="anniversary-crown"></span>' : ""}
+        `;
+      }
+
+      return markup;
+    }
+
+    function buildEnvironmentEffectsMarkup(evolution, now) {
+      if (evolution.phase === "growth" || evolution.phase === "mature") {
+        return "";
+      }
+
+      const isNight = getTimeState(now) === "night";
+      const items = [];
+
+      if (evolution.season === "spring") {
+        for (let index = 0; index < 8; index += 1) {
+          items.push(`<span class="season-item season-petal" style="left:${6 + index * 12}%; top:${8 + (index % 3) * 10}%; animation-duration:${8 + (index % 4)}s; animation-delay:${index * -1.1}s;"></span>`);
+        }
+      } else if (evolution.season === "summer") {
+        const className = isNight ? "season-firefly" : "season-pollen";
+        for (let index = 0; index < 8; index += 1) {
+          items.push(`<span class="season-item ${className}" style="left:${14 + index * 10}%; top:${34 + (index % 4) * 8}%; animation-duration:${4.5 + (index % 3)}s; animation-delay:${index * -0.8}s;"></span>`);
+        }
+      } else if (evolution.season === "autumn") {
+        for (let index = 0; index < 8; index += 1) {
+          items.push(`<span class="season-item season-leaf" style="left:${10 + index * 11}%; top:${10 + (index % 3) * 12}%; animation-duration:${9 + (index % 4)}s; animation-delay:${index * -1.2}s;"></span>`);
+        }
+      } else {
+        for (let index = 0; index < 9; index += 1) {
+          items.push(`<span class="season-item season-sparkle" style="left:${8 + index * 10}%; top:${18 + (index % 4) * 12}%; animation-duration:${2.6 + (index % 3) * 0.5}s; animation-delay:${index * -0.7}s;"></span>`);
+        }
+      }
+
+      return items.join("");
+    }
+
+    function updateEvolutionLayers(day, now, familyId) {
+      const evolution = getEvolutionProfile(day, now, familyId);
+      const plantSignature = `${familyId}-${evolution.phase}-${evolution.stageGroup}-${evolution.stageTier}-${evolution.exactAnniversary}`;
+      const environmentSignature = `${evolution.phase}-${evolution.season}-${getTimeState(now)}`;
+
+      setLayerMarkup("plantEffects", plantSignature, buildPlantEffectsMarkup(evolution, familyId));
+      setLayerMarkup("environmentEffects", environmentSignature, buildEnvironmentEffectsMarkup(evolution, now));
+
+      return evolution;
+    }
+
+    function clamp(value, min, max) {
+      return Math.min(max, Math.max(min, value));
+    }
+
+    function getTimeState(now) {
+      const hour = now.getHours() + now.getMinutes() / 60;
+
+      if (hour >= 5.5 && hour < 8) {
+        return "sunrise";
+      }
+
+      if (hour >= 8 && hour < 18) {
+        return "day";
+      }
+
+      if (hour >= 18 && hour < 20.5) {
+        return "sunset";
+      }
+
+      return "night";
+    }
+
+    function getSkyTheme(state) {
+      const themes = {
+        sunrise: {
+          top: "#ffbf82",
+          bottom: "#9edfff",
+          overlay: "rgba(255, 174, 90, 0.16)"
+        },
+        day: {
+          top: "#6fd2ff",
+          bottom: "#e3f7ff",
+          overlay: "rgba(255, 241, 198, 0.08)"
+        },
+        sunset: {
+          top: "#445d95",
+          bottom: "#f7b174",
+          overlay: "rgba(255, 132, 76, 0.18)"
+        },
+        night: {
+          top: "#061327",
+          bottom: "#18385f",
+          overlay: "rgba(120, 170, 255, 0.08)"
+        }
+      };
+
+      return themes[state];
+    }
+
+    function getMoonImage(dayOfMonth) {
+      if (dayOfMonth <= 9) {
+        return "moon_crescent.png";
+      }
+
+      if (dayOfMonth <= 19) {
+        return "moon_half.png";
+      }
+
+      return "moon_full.png";
+    }
+
+    function formatClock(date, includeSeconds) {
+      return date.toLocaleTimeString([], {
+        hour: "numeric",
+        minute: "2-digit",
+        second: includeSeconds ? "2-digit" : undefined
+      });
+    }
+
+    function formatDate(timestamp) {
+      return new Date(timestamp).toLocaleDateString([], {
+        year: "numeric",
+        month: "short",
+        day: "numeric"
+      });
+    }
+
+    function buildOptions(options, selectedId) {
+      return Object.entries(options).map(([id, option]) => {
+        const selected = id === selectedId ? "selected" : "";
+        return `<option value="${id}" ${selected}>${option.label}</option>`;
+      }).join("");
+    }
+
+    function buildPlanterOptions(selectedId) {
+      return Object.entries(PLANTER_BASES).map(([id, planter]) => {
+        const selected = id === selectedId ? "selected" : "";
+        const tag = planter.shop.unlockType === "free" ? "" : " - Premium";
+        return `<option value="${id}" ${selected}>${planter.label}${tag}</option>`;
+      }).join("");
+    }
+
+    function buildPlanterStyle(planter) {
+      const { palette } = planter;
+      return [
+        `--planter-glow:${palette.glow}`,
+        `--planter-main-top:${palette.mainTop}`,
+        `--planter-main-mid:${palette.mainMid}`,
+        `--planter-main-bottom:${palette.mainBottom}`,
+        `--planter-rim-top:${palette.rimTop}`,
+        `--planter-rim-bottom:${palette.rimBottom}`,
+        `--planter-soil-top:${palette.soilTop}`,
+        `--planter-soil-bottom:${palette.soilBottom}`,
+        `--planter-band:${palette.band}`,
+        `--planter-foot-top:${palette.footTop}`,
+        `--planter-foot-bottom:${palette.footBottom}`,
+        `--planter-detail:${palette.detail}`,
+        `--planter-pattern:${palette.pattern}`,
+        `--planter-emblem:${palette.emblem}`,
+        `--planter-edge:${palette.edge}`
+      ].join(";");
+    }
+
+    function getPlanterNote(planter) {
+      const shopCopy = planter.shop.unlockType === "free"
+        ? "Free starter planter."
+        : "Premium cosmetic planter.";
+      return `${shopCopy} ${planter.note}`;
+    }
+
+    function buildCloudMarkup() {
+      return CLOUDS.map((cloud) => {
+        return `
+          <div
+            class="cloud ${cloud.className}"
+            style="top:${cloud.top}; width:${cloud.width}; animation-duration:${cloud.duration}; animation-delay:${cloud.delay};"
+            aria-hidden="true"
+          >
+            <span class="cloud-part cloud-core"></span>
+            <span class="cloud-part cloud-left"></span>
+            <span class="cloud-part cloud-upper-left"></span>
+            <span class="cloud-part cloud-middle"></span>
+            <span class="cloud-part cloud-right"></span>
+            <span class="cloud-part cloud-upper-right"></span>
+            <span class="cloud-highlight"></span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function buildBirdMarkup() {
+      return BIRDS.map((bird) => {
+        return `
+          <div
+            class="birds ${bird.className}"
+            style="top:${bird.top}; width:${bird.width}; animation-duration:${bird.duration}; animation-delay:${bird.delay};"
+            aria-hidden="true"
+          >
+            <div
+              class="bird-shape"
+              style="transform: scale(${bird.scale}); transform-origin: center center;"
+            >
+              <span class="bird-wing left"></span>
+              <span class="bird-wing right"></span>
+              <span class="bird-body"></span>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function buildSceneMarkup(startDate) {
+      const hasStarted = Boolean(startDate);
+      const currentThemeId = getWorldThemeId();
+      const currentPlantFamilyId = getPlantFamilyId();
+      const currentPlantFamily = PLANT_FAMILIES[currentPlantFamilyId];
+      const currentPlanterId = getPlanterId();
+      const currentPlanter = PLANTER_BASES[currentPlanterId];
+
+      return `
+        <main class="scene ${hasStarted ? "is-started" : "pre-start"}" id="scene">
+          <div class="sky-tint" id="skyTint"></div>
+          <div class="stars" id="stars" aria-hidden="true"></div>
+          <div class="horizon-glow" id="horizonGlow"></div>
+          <div class="valley-haze" id="valleyHaze"></div>
+
+          <img class="sky-object sun-shades" id="sunShades" src="sun_shades.png" alt="" />
+          <div class="sun-disc" id="sun" aria-hidden="true"></div>
+          <img class="sky-object moon" id="moon" src="moon_crescent.png" alt="" />
+
+          <header class="header">
+            <div class="brand brand-badge">
+              <img class="brand-logo" src="assets/branding/planet-plant-mark.svg" alt="Planet Plant logo" />
+              <div class="brand-copy">
+                <span class="brand-name">Planet Plant</span>
+                <span class="brand-tag">Living Grow Space</span>
+              </div>
+            </div>
+          </header>
+
+          <aside class="weather-card">
+            <div class="weather-icon">
+              <div id="weatherSunIcon" class="weather-sun" aria-hidden="true"></div>
+              <img class="weather-moon" id="weatherMoonIcon" src="moon_crescent.png" alt="" />
+              <img class="mini-cloud" src="cloud_far_1.png" alt="" />
+            </div>
+            <div>
+              <p class="weather-label">Weather</p>
+              <p class="weather-value" id="weatherValue">Clear</p>
+              <p class="weather-time" id="weatherTime">--:--</p>
+            </div>
+          </aside>
+
+          <section class="control-panel ${isPanelCollapsed() ? "is-collapsed" : ""}" id="controlPanel">
+            <div class="panel-sheet-handle" aria-hidden="true"></div>
+            <div class="panel-header">
+              <div class="panel-title-group">
+                <span class="panel-name">Growth Panel</span>
+                <span class="panel-summary" id="panelSummary">Day 0 • Seed</span>
+              </div>
+              <button class="panel-toggle" id="togglePanelButton" type="button" aria-label="Collapse growth panel" onclick="toggleControlPanel()">${isPanelCollapsed() ? "+" : "−"}</button>
+            </div>
+
+            <div class="panel-grid">
+              <div class="stat-row">
+                <div class="stat">
+                  <span class="stat-label">Plant Day</span>
+                  <span class="stat-value" id="plantDayValue">0</span>
+                </div>
+                <div class="stat">
+                  <span class="stat-label">Stage</span>
+                  <span class="stat-value" id="plantStageValue">Seed</span>
+                </div>
+              </div>
+
+              <div class="stat-row">
+                <div class="stat">
+                  <span class="stat-label">Clock</span>
+                  <span class="stat-value" id="clockValue">--:--:--</span>
+                </div>
+                <div class="stat">
+                  <span class="stat-label">Started</span>
+                  <span class="stat-value" id="startDateValue">${hasStarted ? formatDate(startDate) : "Not started"}</span>
+                </div>
+              </div>
+
+              <div class="controls">
+                <div class="customization-panel">
+                  <p class="helper-text">Pick a world theme, plant family, and planter base to make your little planet feel more personal.</p>
+                  <div class="select-row">
+                    <label class="select-wrap">
+                      <span class="stat-label">Background</span>
+                      <select id="themeSelect">${buildOptions(WORLD_THEMES, currentThemeId)}</select>
+                    </label>
+                    <label class="select-wrap">
+                      <span class="stat-label">Plant Family</span>
+                      <select id="plantFamilySelect">${buildOptions(PLANT_FAMILIES, currentPlantFamilyId)}</select>
+                    </label>
+                    <label class="select-wrap">
+                      <span class="stat-label">Planter Base</span>
+                      <select id="planterSelect">${buildPlanterOptions(currentPlanterId)}</select>
+                    </label>
+                  </div>
+                  <div class="selection-notes">
+                    <p class="family-note" id="familyNote">${currentPlantFamily.note}</p>
+                    <p class="planter-note" id="planterNote">${getPlanterNote(currentPlanter)}</p>
+                  </div>
+                </div>
+
+                <div class="customization-panel support-panel">
+                  <p class="helper-text">Need help or want to review how Planet Plant handles your data?</p>
+                  <div class="inline-actions">
+                    <a class="button-secondary link-button" href="support.html">Support</a>
+                    <a class="button-secondary link-button" href="privacy.html">Privacy Policy</a>
+                  </div>
+                  <p class="support-note">Current build: no account, no ads, and plant progress stays on your device.</p>
+                </div>
+
+                <div class="inline-actions">
+                  <button class="button-secondary" id="resetButton">Reset Growth</button>
+                </div>
+              </div>
+            </div>
+            <div class="panel-scroll-fade" aria-hidden="true"></div>
+          </section>
+
+          ${buildCloudMarkup()}
+          ${buildBirdMarkup()}
+
+          <div class="landscape hills" aria-hidden="true">
+            <div class="hill-back"></div>
+            <div class="hill-front"></div>
+          </div>
+
+          <div class="planter-back-layer shape-${currentPlanter.shape}" id="planterBackLayer" style="${buildPlanterStyle(currentPlanter)}" aria-hidden="true">
+            <div class="planter-shadow"></div>
+            <div class="planter-glow"></div>
+            <div class="planter-body"></div>
+            <div class="planter-rim"></div>
+            <div class="planter-soil-top"></div>
+            <div class="planter-band"></div>
+            <div class="planter-foot"></div>
+            <div class="planter-pattern"></div>
+            <div class="planter-emblem"></div>
+          </div>
+
+          <div class="plant-wrap">
+            <div class="plant-effects" id="plantEffects"></div>
+            <img class="plant" id="plant" src="${currentPlantFamily.stages.seed.image}" alt="Plant growth stage" />
+          </div>
+
+          <div class="planter-front-layer shape-${currentPlanter.shape}" id="planterFrontLayer" style="${buildPlanterStyle(currentPlanter)}" aria-hidden="true">
+            <div class="planter-front-shell"></div>
+            <div class="planter-front-rim"></div>
+            <div class="planter-front-band"></div>
+            <div class="planter-front-foot"></div>
+            <div class="planter-front-pattern"></div>
+            <div class="planter-front-emblem"></div>
+          </div>
+
+          <div class="landscape ground" aria-hidden="true">
+            <div class="grass-shadow"></div>
+            <div class="grass-band"></div>
+            <div class="soil"></div>
+          </div>
+
+          <div class="night-events" id="nightEvents"></div>
+          <div class="environment-effects" id="environmentEffects"></div>
+          <div class="rain-layer" id="rainLayer"></div>
+
+          ${hasStarted ? "" : `
+            <div class="start-overlay">
+              <div class="start-stack">
+                <div class="start-card">
+                  <h2>Planet Plant</h2>
+                  <p>Grow a seed into a tree in real time, and watch the world shift with the clock.</p>
+                  <button id="startGrowthButton">Start Growth</button>
+                </div>
+                <div class="start-preview">
+                  <p class="start-preview-label">Your First World</p>
+                  <p class="start-preview-value">${WORLD_THEMES[currentThemeId].label} • ${currentPlantFamily.label} • ${currentPlanter.label}</p>
+                  <p class="start-preview-note">After you plant, you can change the background, plant family, and planter anytime from the Growth Panel.</p>
+                </div>
+              </div>
+            </div>
+          `}
+        </main>
+      `;
+    }
+
+    function createRain() {
+      const rainLayer = document.getElementById("rainLayer");
+
+      if (!rainLayer || rainLayer.children.length > 0) {
+        return;
+      }
+
+      for (let index = 0; index < 90; index += 1) {
+        const drop = document.createElement("span");
+        drop.className = "rain-drop";
+        drop.style.left = `${Math.random() * 100}%`;
+        drop.style.animationDuration = `${0.55 + Math.random() * 0.65}s`;
+        drop.style.animationDelay = `${Math.random() * -2}s`;
+        drop.style.opacity = `${0.25 + Math.random() * 0.65}`;
+        rainLayer.appendChild(drop);
+      }
+    }
+
+    function bindEvents() {
+      const startButton = document.getElementById("startGrowthButton");
+      const resetButton = document.getElementById("resetButton");
+      const themeSelect = document.getElementById("themeSelect");
+      const plantFamilySelect = document.getElementById("plantFamilySelect");
+      const planterSelect = document.getElementById("planterSelect");
+
+      if (startButton) {
+        startButton.addEventListener("click", startGrowth);
+      }
+
+      themeSelect.addEventListener("change", (event) => {
+        saveWorldTheme(event.target.value);
+        updateScene();
+      });
+
+      plantFamilySelect.addEventListener("change", (event) => {
+        savePlantFamily(event.target.value);
+        updateScene();
+      });
+
+      planterSelect.addEventListener("change", (event) => {
+        savePlanter(event.target.value);
+        updateScene();
+      });
+
+      if (!window.electronWindow?.isElectron) {
+        document.body.dataset.runtime = "browser-preview";
+      }
+
+      resetButton.addEventListener("click", resetGrowth);
+      bindPanelDrag();
+
+    }
+
+    function setControlPanelCollapsed(nextCollapsed) {
+      const panel = document.getElementById("controlPanel");
+      const togglePanelButton = document.getElementById("togglePanelButton");
+
+      if (!panel || !togglePanelButton) {
+        return;
+      }
+
+      panel.classList.toggle("is-collapsed", nextCollapsed);
+      togglePanelButton.textContent = nextCollapsed ? "+" : "−";
+      togglePanelButton.setAttribute("aria-label", nextCollapsed ? "Expand growth panel" : "Collapse growth panel");
+      savePanelCollapsed(nextCollapsed);
+    }
+
+    function toggleControlPanel() {
+      const panel = document.getElementById("controlPanel");
+
+      if (!panel) {
+        return;
+      }
+
+      setControlPanelCollapsed(!panel.classList.contains("is-collapsed"));
+    }
+
+    function bindPanelDrag() {
+      const panel = document.getElementById("controlPanel");
+      const handle = document.querySelector(".panel-sheet-handle");
+
+      if (!panel || !handle || !shouldUseCompactPanel()) {
+        return;
+      }
+
+      const finishDrag = (clientY) => {
+        if (!panelDrag) {
+          return;
+        }
+
+        const deltaY = clientY - panelDrag.startY;
+        const nextCollapsed = panelDrag.startedCollapsed ? !(deltaY < -34) : deltaY > 42;
+
+        panel.classList.remove("is-dragging");
+        panel.style.setProperty("--panel-drag-offset", "0px");
+        panelDrag = null;
+        setControlPanelCollapsed(nextCollapsed);
+      };
+
+      handle.onpointerdown = (event) => {
+        panelDrag = {
+          startY: event.clientY,
+          startedCollapsed: panel.classList.contains("is-collapsed")
+        };
+
+        panel.classList.add("is-dragging");
+        panel.style.setProperty("--panel-drag-offset", "0px");
+        handle.setPointerCapture?.(event.pointerId);
+        event.preventDefault();
+      };
+
+      handle.onpointermove = (event) => {
+        if (!panelDrag) {
+          return;
+        }
+
+        const deltaY = event.clientY - panelDrag.startY;
+        const offset = panelDrag.startedCollapsed
+          ? clamp(deltaY, -150, 18)
+          : clamp(deltaY, -18, 170);
+
+        panel.style.setProperty("--panel-drag-offset", `${offset}px`);
+      };
+
+      handle.onpointerup = (event) => {
+        finishDrag(event.clientY);
+      };
+
+      handle.onpointercancel = (event) => {
+        finishDrag(event.clientY);
+      };
+
+      handle.onlostpointercapture = () => {
+        if (panelDrag) {
+          finishDrag(panelDrag.startY);
+        }
+      };
+    }
+
+    function applyWorldTheme() {
+      const scene = document.getElementById("scene");
+      const theme = WORLD_THEMES[getWorldThemeId()];
+
+      scene.style.setProperty("--horizon-main", theme.horizonMain);
+      scene.style.setProperty("--horizon-side-left", theme.horizonLeft);
+      scene.style.setProperty("--horizon-side-right", theme.horizonRight);
+      scene.style.setProperty("--haze-color", theme.haze);
+      scene.style.setProperty("--hill-back-1", theme.hillBack[0]);
+      scene.style.setProperty("--hill-back-2", theme.hillBack[1]);
+      scene.style.setProperty("--hill-back-3", theme.hillBack[2]);
+      scene.style.setProperty("--hill-back-4", theme.hillBack[3]);
+      scene.style.setProperty("--hill-front-1", theme.hillFront[0]);
+      scene.style.setProperty("--hill-front-2", theme.hillFront[1]);
+      scene.style.setProperty("--hill-front-3", theme.hillFront[2]);
+      scene.style.setProperty("--hill-front-4", theme.hillFront[3]);
+      scene.style.setProperty("--hill-front-5", theme.hillFront[4]);
+      scene.style.setProperty("--grass-top", theme.grass[0]);
+      scene.style.setProperty("--grass-bottom", theme.grass[1]);
+      scene.style.setProperty("--grass-highlight", theme.grassHighlight);
+      scene.style.setProperty("--soil-1", theme.soil[0]);
+      scene.style.setProperty("--soil-2", theme.soil[1]);
+      scene.style.setProperty("--soil-3", theme.soil[2]);
+    }
+
+    function updatePlanterBase() {
+      const planterId = getPlanterId();
+      const planter = PLANTER_BASES[planterId];
+      const planterBackLayer = document.getElementById("planterBackLayer");
+      const planterFrontLayer = document.getElementById("planterFrontLayer");
+      const planterNote = document.getElementById("planterNote");
+
+      if (!planterBackLayer || !planterFrontLayer || !planterNote) {
+        return;
+      }
+
+      planterBackLayer.className = `planter-back-layer shape-${planter.shape}`;
+      planterBackLayer.style.cssText = buildPlanterStyle(planter);
+      planterFrontLayer.className = `planter-front-layer shape-${planter.shape}`;
+      planterFrontLayer.style.cssText = buildPlanterStyle(planter);
+      planterNote.textContent = getPlanterNote(planter);
+    }
+
+    function getNightHourStamp(now) {
+      const month = String(now.getMonth() + 1).padStart(2, "0");
+      const day = String(now.getDate()).padStart(2, "0");
+      const hour = String(now.getHours()).padStart(2, "0");
+      return `${now.getFullYear()}-${month}-${day}-${hour}`;
+    }
+
+    function createShootingStar() {
+      const nightEvents = document.getElementById("nightEvents");
+
+      if (!nightEvents) {
+        return;
+      }
+
+      const star = document.createElement("span");
+      star.className = "shooting-star";
+      star.style.top = `${10 + Math.random() * 32}%`;
+      star.style.left = `${8 + Math.random() * 58}%`;
+      star.style.animationDuration = `${0.9 + Math.random() * 0.5}s`;
+      nightEvents.appendChild(star);
+
+      window.setTimeout(() => {
+        star.remove();
+      }, 1600);
+    }
+
+    function createUfoFlyby() {
+      const nightEvents = document.getElementById("nightEvents");
+
+      if (!nightEvents || nightEvents.querySelector(".ufo")) {
+        return;
+      }
+
+      const ufo = document.createElement("div");
+      ufo.className = "ufo";
+      ufo.style.top = `${12 + Math.random() * 18}%`;
+      ufo.innerHTML = `
+        <span class="ufo-dome"></span>
+        <span class="ufo-body"></span>
+        <span class="ufo-rim"></span>
+        <span class="ufo-light one"></span>
+        <span class="ufo-light two"></span>
+        <span class="ufo-light three"></span>
+      `;
+      nightEvents.appendChild(ufo);
+
+      window.setTimeout(() => {
+        ufo.remove();
+      }, 11500);
+    }
+
+    function updateNightEvents(now) {
+      const nightEvents = document.getElementById("nightEvents");
+      const isNight = getTimeState(now) === "night";
+
+      if (!nightEvents) {
+        return;
+      }
+
+      if (!isNight) {
+        nightEvents.innerHTML = "";
+        return;
+      }
+
+      const shootingStarChance = weatherMode === "Rain" ? 0.02 : 0.08;
+      if (Math.random() < shootingStarChance) {
+        createShootingStar();
+      }
+
+      const currentHourStamp = getNightHourStamp(now);
+      const lastUfoHour = localStorage.getItem(UFO_HOUR_KEY);
+
+      if (lastUfoHour !== currentHourStamp) {
+        localStorage.setItem(UFO_HOUR_KEY, currentHourStamp);
+        createUfoFlyby();
+      }
+    }
+
+    function updateWeather(now) {
+      const nextWeatherCheck = 20;
+      const weatherCard = document.querySelector(".weather-card");
+      const weatherSunIcon = document.getElementById("weatherSunIcon");
+      const weatherMoonIcon = document.getElementById("weatherMoonIcon");
+      const weatherCloudIcon = document.querySelector(".weather-icon .mini-cloud");
+      const weatherValue = document.getElementById("weatherValue");
+      const timeState = getTimeState(now);
+      const isNight = timeState === "night";
+
+      if (weatherTimer <= 0) {
+        weatherMode = Math.random() < 0.24 ? "Rain" : "Clear";
+        weatherTimer = nextWeatherCheck;
+      } else {
+        weatherTimer -= 1;
+      }
+
+      document.getElementById("weatherTime").textContent = formatClock(now, false);
+      document.getElementById("rainLayer").classList.toggle("active", weatherMode === "Rain");
+      weatherCard.classList.toggle("night", isNight);
+      weatherSunIcon.style.opacity = isNight ? "0" : "1";
+      weatherMoonIcon.style.opacity = isNight ? "1" : "0";
+      weatherCloudIcon.style.opacity = weatherMode === "Rain" ? "1" : isNight ? "0.12" : "1";
+
+      if (weatherMode === "Rain") {
+        weatherValue.textContent = isNight ? "Night Rain" : "Rain";
+      } else {
+        weatherValue.textContent = isNight ? "Clear Night" : "Clear";
+      }
+    }
+
+    function updateSky(now) {
+      const scene = document.getElementById("scene");
+      const stars = document.getElementById("stars");
+      const sun = document.getElementById("sun");
+      const sunShades = document.getElementById("sunShades");
+      const moon = document.getElementById("moon");
+      const skyTint = document.getElementById("skyTint");
+      const horizonGlow = document.getElementById("horizonGlow");
+      const valleyHaze = document.getElementById("valleyHaze");
+      const birds = document.querySelectorAll(".birds");
+
+      const state = getTimeState(now);
+      const theme = getSkyTheme(state);
+      const hours = now.getHours() + now.getMinutes() / 60;
+      const sunProgress = clamp((hours - 6) / 12, 0, 1);
+      const compactMobile = shouldUseCompactPanel();
+
+      scene.style.background = `linear-gradient(to bottom, ${theme.top}, ${theme.bottom})`;
+      skyTint.style.background = `radial-gradient(circle at top right, ${theme.overlay}, transparent 40%)`;
+
+      const sunTrackStart = compactMobile ? 8 : 4;
+      const sunTrackLength = compactMobile ? 54 : 76;
+      const sunBaseY = compactMobile ? 24 : 22;
+      const sunArcHeight = compactMobile ? 12 : 15;
+      const sunX = sunTrackStart + sunProgress * sunTrackLength;
+      const sunY = sunBaseY - Math.sin(sunProgress * Math.PI) * sunArcHeight;
+      const sunSize = compactMobile ? 88 : 100;
+
+      sun.style.left = `${sunX}%`;
+      sun.style.top = `${sunY}%`;
+      sun.style.width = `${sunSize}px`;
+      sun.style.height = `${sunSize}px`;
+
+      sunShades.style.left = `${sunX - 1}%`;
+      sunShades.style.top = `${sunY - 1}%`;
+      sunShades.style.width = compactMobile ? "102px" : "114px";
+
+      moon.src = getMoonImage(now.getDate());
+      moon.style.right = compactMobile ? "24%" : "6%";
+      moon.style.top = compactMobile ? "18%" : "16%";
+      moon.style.width = compactMobile ? "82px" : "92px";
+
+      const showNight = state === "night";
+      const showShades = state === "day" && !compactMobile && weatherMode !== "Rain";
+      const showSun = state === "day" || state === "sunrise" || state === "sunset";
+
+      stars.style.opacity = showNight ? "0.78" : "0";
+      moon.style.opacity = showNight ? "1" : "0";
+      sun.style.opacity = showSun ? "1" : "0";
+      sunShades.style.opacity = showShades ? "1" : "0";
+      horizonGlow.style.opacity = showNight ? "0.14" : state === "sunset" ? "0.92" : "0.72";
+      valleyHaze.style.opacity = showNight ? "0.2" : "0.6";
+
+      birds.forEach((bird) => {
+        bird.style.opacity = showNight ? "0.58" : "0.94";
+      });
+    }
+
+    function updatePlant(startDate, now) {
+      const plantDay = getPlantDay(startDate);
+      const familyId = getPlantFamilyId();
+      const plant = document.getElementById("plant");
+      const evolution = updateEvolutionLayers(plantDay, now, familyId);
+      const stage = evolution.phase === "growth"
+        ? getPlantStage(plantDay, familyId)
+        : getVariantStage(familyId, evolution.stageGroup, evolution.stageTier);
+
+      if (plant.dataset.stage !== stage.image) {
+        plant.style.opacity = "0";
+
+        window.setTimeout(() => {
+          plant.src = stage.image;
+          plant.dataset.stage = stage.image;
+          plant.style.opacity = "1";
+        }, 140);
+      }
+
+      plant.style.transform = `translateX(-50%) scale(${stage.size})`;
+      plant.style.filter = `${stage.filter} drop-shadow(0 8px 12px rgba(0, 0, 0, 0.18))`;
+
+      document.getElementById("plantDayValue").textContent = String(plantDay);
+      document.getElementById("plantStageValue").textContent = evolution.label;
+      document.getElementById("panelSummary").textContent = `Day ${plantDay} • ${evolution.label}`;
+    }
+
+    function updateScene() {
+      const startDate = getStartDate();
+      const currentFamily = PLANT_FAMILIES[getPlantFamilyId()];
+
+      const now = new Date();
+
+      applyWorldTheme();
+      updatePlanterBase();
+      document.getElementById("clockValue").textContent = formatClock(now, true);
+      document.getElementById("familyNote").textContent = currentFamily.note;
+      updateSky(now);
+      updateWeather(now);
+      updateNightEvents(now);
+
+      if (!startDate) {
+        setLayerMarkup("plantEffects", "empty", "");
+        setLayerMarkup("environmentEffects", "empty", "");
+        document.getElementById("plant").src = currentFamily.stages.seed.image;
+        document.getElementById("plant").style.filter = `${currentFamily.stages.seed.filter} drop-shadow(0 8px 12px rgba(0, 0, 0, 0.18))`;
+        document.getElementById("startDateValue").textContent = "Not started";
+        document.getElementById("plantDayValue").textContent = "0";
+        document.getElementById("plantStageValue").textContent = currentFamily.stages.seed.label;
+        document.getElementById("panelSummary").textContent = `Day 0 • ${currentFamily.stages.seed.label}`;
+        return;
+      }
+
+      document.getElementById("startDateValue").textContent = formatDate(startDate);
+      updatePlant(startDate, now);
+    }
+
+    function renderApp() {
+      const startDate = getStartDate();
+      document.getElementById("app").innerHTML = buildSceneMarkup(startDate);
+      createRain();
+      bindEvents();
+      updateScene();
+    }
+
+    renderApp();
+    window.setInterval(updateScene, 1000);
+  </script>
+</body>
+</html>
